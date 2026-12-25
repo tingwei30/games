@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>龙舟 · SJJ</title>
+<meta name="description" content="免费的多人小游戏：分两队轮流上船，鼓响一下，全队一起拍一下，拍得越齐船越快。先到终点的赢，慢的翻船。一台手机，一到十个人玩，不收钱。">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="../favicon-v2.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="../app-180-v2.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="龙舟 · SJJ">
+<meta property="og:description" content="鼓响一下，全队一起拍一下。拍得越齐船越快，慢的翻船。">
+<meta property="og:url" content="https://tingwei30.github.io/games/longzhou/">
+<meta property="og:image" content="https://tingwei30.github.io/games/longzhou/cover.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="860">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="./longzhou-v1a.bin" as="fetch">
+<link rel="stylesheet" href="./lb.css?v=7112d6b5">
+</head>
+<body data-m="boot">
+<canvas id="gl" role="img" aria-label="端午夜里的江上，两岸都是灯火，一条木雕贴金的龙舟正朝着镜头划过来，两边的桨一起一落"></canvas>
+<div id="ins" aria-hidden="true"></div>
+<header class="top"><b class="brand">龙舟</b><a class="tb" href="../">撕卡</a><button class="tb" id="bRule" type="button">规则</button>
+  <button class="tb snd" id="bSnd" type="button" aria-pressed="true" aria-label="声音：开"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="w" d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<h1 class="ttl" id="ttl"><img src="./ttl.webp" width="651" height="351" alt="龙舟"></h1>
+<div id="hud"><b id="hdN"></b><span id="hdT"></span></div>
+<b id="gap" aria-hidden="true"></b>
+<div id="pg" aria-hidden="true"><i id="pgF"></i><u id="pgB"></u><u id="pgA"></u></div>
+<b id="cnt" aria-hidden="true"></b>
+<p id="qi" aria-hidden="true"><b></b><span></span></p>
+<section id="tm" role="status"><b></b><span></span></section>
+<p id="tip"><span id="tpT"></span></p>
+<div id="pads"></div>
+<section id="stp" role="status"><img alt=""><p><b id="spN"></b><span id="spT"></span></p></section>
+<main id="panel" class="panel"></main>
+<p id="toast" class="toast" role="status"></p>
+<section id="sheet" class="sheet" hidden aria-label="规则"><div class="shh"><h2>规则</h2><button id="shEnd" type="button" hidden>结束这一局</button><button id="shX" type="button">关闭</button></div><div class="shb">
+  <p class="lead">免费玩，不收钱。只是好玩，请不要拿来赌钱。</p>
+  <h3>怎么玩</h3>
+  <p>抽签分成金龙队、玉龙队，轮流上船。上船的那一队，每个人用一根手指按住自己的鼓面，全部按好就开始。</p>
+  <p>预备「咚、咚、咚咚」，接着鼓响一下，全队就一起拍一下自己的鼓面，圈圈缩到刚好也是同一刻。拍得越齐，船越快；有人早了、晚了、漏了，桨就打架，船慢下来。鼓会越打越快。</p>
+  <p>全队都很准叫「齐！」。连续八下「齐！」，龙抬头，船往前冲一段。</p>
+  <p>划完两百米换另一队。第二队划的时候，第一队的船会照刚才划的样子在旁边一起跑，看得到自己领先还是落后。</p>
+  <h3>谁赢</h3><p>先到终点的那一队赢，慢的那条船翻掉。每个人也比：平均最准的叫「船王」，最不准的叫「乱桨」。漏一下，当作差了 200 毫秒。</p>
+  <h3>几个人</h3><p>一到十个人。人数是单数的时候，有一队多一个人；船快不快看的是全队平均，所以人多人少一样公平。苹果手机最多认五根手指，手掌不要碰到画面。一个人玩，就跟自己最快的那一次比。</p>
+  <h3>准吗</h3><p>两队的鼓点一模一样。准不准照手指碰到画面的那一刻算，手机慢了也不影响；喇叭或蓝牙耳机慢一点，它会先听你们前面几下，自动补回来。划到一半切出去，那一趟重新来。</p>
+  <p>电脑上：按 1 到 5 的数字键，一个人一颗；一个人玩按空格键。</p>
+  <p>名字和纪录只存在这台设备的浏览器里。</p>
+  <p class="foot"><a href="https://sjjgroup.eth.limo/">看看 SJJ 网站</a></p></div></section>
+<div id="load"><b>龙舟</b><i><s id="ldB"></s></i></div>
+<div class="msg net"><b>龙舟</b><p>网络不太顺，还没有载入完。</p><a href="">再试一次</a></div>
+<div class="msg nogl"><b>龙舟</b><p>这个浏览器开不了 3D 画面。请换成新版的 Chrome、Safari 或 Edge 再打开。</p><a href="../">去玩撕卡</a></div>
+<noscript><div class="msg on"><b>龙舟</b><p>这个小游戏需要打开 JavaScript 才能玩。</p></div></noscript>
+<script src="./lb.js?v=a52ebab8" defer></script>
+</body>
+</html>
