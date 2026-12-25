@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>飞刀 · SJJ</title>
+<meta name="description" content="免费的多人小游戏：金盾一直转，轮流点一下甩出飞刀。撞到盾上的刀就输，插得离旁边的刀最近的赢。一台手机，一到十个人玩，不收钱。">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="../favicon-v2.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="../app-180-v2.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="飞刀 · SJJ">
+<meta property="og:description" content="金盾一直转，轮流甩飞刀。撞到盾上的刀就输，贴得最近的赢。">
+<meta property="og:url" content="https://tingwei30.github.io/games/feidao/">
+<meta property="og:image" content="https://tingwei30.github.io/games/feidao/cover.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="860">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="./feidao-v1a.bin" as="fetch">
+<link rel="stylesheet" href="./fd.css?v=866d27a1">
+</head>
+<body data-m="boot">
+<canvas id="gl" role="img" aria-label="满月下的湖面，一面很大的金盾正在转，中间是一只金虎头，盾上插着几把绑着绸带的飞刀"></canvas>
+<div id="ins" aria-hidden="true"></div>
+<header class="top"><b class="brand">飞刀</b><a class="tb" href="../">撕卡</a><button class="tb" id="bRule" type="button">规则</button>
+  <button class="tb snd" id="bSnd" type="button" aria-pressed="true" aria-label="声音：开"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="w" d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<h1 class="ttl" id="ttl"><img src="./ttl.webp" width="628" height="338" alt="飞刀"></h1>
+<div id="hud"><b id="hdN"></b><span id="hdT"></span></div>
+<i id="tb" aria-hidden="true"><s id="tbB"></s></i>
+<b id="num" aria-hidden="true"></b>
+<p id="tip"><b id="tpN"></b><span id="tpT"></span></p>
+<section id="mm" role="status"><img id="mmI" alt="" hidden><b id="mmN"></b><span id="mmT"></span></section>
+<section id="stp" role="status"><img alt=""><p><b id="spN"></b><span id="spT"></span></p></section>
+<main id="panel" class="panel"></main>
+<p id="toast" class="toast" role="status"></p>
+<section id="sheet" class="sheet" hidden aria-label="规则"><div class="shh"><h2>规则</h2><button id="shEnd" type="button" hidden>结束这一局</button><button id="shX" type="button">关闭</button></div><div class="shb">
+  <p class="lead">免费玩，不收钱。只是好玩，请不要拿来赌钱。</p>
+  <h3>怎么玩</h3>
+  <p>手机放在桌子中间。金盾一直转，写着谁的名字，就轮到谁：在画面上点一下，飞刀马上甩出去，插在盾的正下方。盾上一开始就插着三把绑黑绸带的刀，不是谁的，撞到一样算输；每个人的绸带颜色都不一样。</p>
+  <p>撞到盾上的刀，不管是谁的，这一局就输了。每一刀最多想八秒，时间到，刀会自己飞出去。</p>
+  <p>盾越来越快，会突然停一下，也会反过来转。插满了放不下，虎头一吼，刀全部震掉，重新来过。</p>
+  <h3>谁赢</h3><p>有人撞刀，这一局马上结束。其他人比一比：谁有一刀插得离旁边的刀最近，谁就是「飞刀王」。所以越贴越险，越险越赢。</p>
+  <h3>几个人</h3><p>一到十个人。下一局从撞刀的下一个人开始，接着轮，每个人都有机会。一个人玩，就看你能插几刀、最近隔几毫米。</p>
+  <h3>准吗</h3><p>隔几毫米，是照两把刀真正的外形，从飞过去到插稳，一小步一小步量出来的，看两把刀最近的时候差多少。刀从你手指碰到画面那一刻开始飞，手机慢了也不影响。很近的时候会变慢动作，撞不撞都一样慢。</p>
+  <p>盾怎么转是临时抽的，每个人的难度一样，不会因为是谁就变快。</p>
+  <p>电脑上：按空格键，等于点一下。</p>
+  <p>名字和纪录只存在这台设备的浏览器里。</p>
+  <p class="foot"><a href="https://sjjgroup.eth.limo/">看看 SJJ 网站</a></p></div></section>
+<div id="load"><b>飞刀</b><i><s id="ldB"></s></i></div>
+<div class="msg net"><b>飞刀</b><p>网络不太顺，还没有载入完。</p><a href="">再试一次</a></div>
+<div class="msg nogl"><b>飞刀</b><p>这个浏览器开不了 3D 画面。请换成新版的 Chrome、Safari 或 Edge 再打开。</p><a href="../">去玩撕卡</a></div>
+<noscript><div class="msg on"><b>飞刀</b><p>这个小游戏需要打开 JavaScript 才能玩。</p></div></noscript>
+<script src="./fd.js?v=63fe17fd" defer></script>
+</body>
+</html>
