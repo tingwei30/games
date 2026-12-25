@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>将军回头 · SJJ</title>
+<meta name="description" content="免费的多人小游戏：一二三，木头人！按住就跑，金甲将军一回头就放开，还在动的被他一眼瞪飞。先拔到令旗的赢，落在最后面的变石头。一台手机，一到十个人玩，不收钱。">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="../favicon-v2.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="../app-180-v2.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="将军回头 · SJJ">
+<meta property="og:description" content="一二三，木头人！将军一回头，还在动的被他一眼瞪飞。">
+<meta property="og:url" content="https://tingwei30.github.io/games/jiangjun/">
+<meta property="og:image" content="https://tingwei30.github.io/games/jiangjun/cover.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="860">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="./jiangjun-v1a.bin" as="fetch">
+<link rel="stylesheet" href="./jj.css?v=891cde83">
+</head>
+<body data-m="boot">
+<canvas id="gl" role="img" aria-label="半夜的校场，两排火盆和旌旗，尽头石台上站着一尊十几米高的金甲将军，背对着大家；几个小金人排在起跑线上"></canvas>
+<div id="ins" aria-hidden="true"></div>
+<header class="top"><b class="brand">将军回头</b><a class="tb" href="../">撕卡</a><button class="tb" id="bRule" type="button">规则</button>
+  <button class="tb snd" id="bSnd" type="button" aria-pressed="true" aria-label="声音：开"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="w" d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<h1 class="ttl" id="ttl"><img src="./ttl.webp" width="817" height="220" alt="将军回头"></h1>
+<div id="hud"><b id="hdN"></b><span id="hdT"></span></div>
+<div id="pg" aria-hidden="true"></div>
+<b id="cnt" aria-hidden="true"></b>
+<b id="say" role="status"></b>
+<section id="win1" role="status"><b></b><span></span></section>
+<p id="tip"><span id="tpT"></span></p>
+<div id="pads"></div>
+<section id="stp" role="status"><img alt=""><p><b id="spN"></b><span id="spT"></span></p></section>
+<main id="panel" class="panel"></main>
+<p id="toast" class="toast" role="status"></p>
+<section id="sheet" class="sheet" hidden aria-label="规则"><div class="shh"><h2>规则</h2><button id="shEnd" type="button" hidden>结束这一局</button><button id="shX" type="button">关闭</button></div><div class="shb">
+  <p class="lead">免费玩，不收钱。只是好玩，请不要拿来赌钱。</p>
+  <h3>怎么玩</h3>
+  <p>一二三，木头人！将军背对着大家。每个人用一根手指按住自己那一块，小金人就往前跑；放开就停，会再往前滑半步。</p>
+  <p>将军敲着鼓：「咚……咚……咚咚」，有时候敲到一半就停。石台「嘎」一声，他就要转过来了，大约半秒，赶快放开。有时候只转一半又转回去，是骗人的。</p>
+  <p>他看着大家的时候，还在动的，或者忍不住按下去的，被两道金光瞪飞，摔回起跑线，重新跑。他转回去，大家再跑。</p>
+  <h3>谁赢</h3><p>第一个拔到令旗的「夺旗」。那一刻落在最后面的「石化」，变成石头。一样远的话，看谁跑到最远过，再看谁少被瞪飞。</p>
+  <h3>几个人</h3><p>一到十个人，一次最多五个人一起跑，因为苹果手机最多认五根手指，手掌不要碰到画面。六个人以上先抽签分两批，每一批最前面的两个进决赛。一个人玩，就看几秒拔到旗。</p>
+  <h3>准吗</h3><p>将军什么时候回头、有没有骗人，每一批开始以前就用安全的随机数抽好了，跟谁跑到哪里没有关系。真的回头和骗人的，前面四分之一秒的声音和动作一模一样。按下去、放开，都照手指碰到画面的那一刻算。跑到一半切出去，那一批重新跑，也重新抽。</p>
+  <p>电脑上：按住 1 到 5 的数字键，一个人一颗；一个人玩按住空格键。</p>
+  <p>名字和纪录只存在这台设备的浏览器里。</p>
+  <p class="foot"><a href="https://sjjgroup.eth.limo/">看看 SJJ 网站</a></p></div></section>
+<div id="load"><b>将军回头</b><i><s id="ldB"></s></i></div>
+<div class="msg net"><b>将军回头</b><p>网络不太顺，还没有载入完。</p><a href="">再试一次</a></div>
+<div class="msg nogl"><b>将军回头</b><p>这个浏览器开不了 3D 画面。请换成新版的 Chrome、Safari 或 Edge 再打开。</p><a href="../">去玩撕卡</a></div>
+<noscript><div class="msg on"><b>将军回头</b><p>这个小游戏需要打开 JavaScript 才能玩。</p></div></noscript>
+<script src="./jj.js?v=d88e7a7e" defer></script>
+</body>
+</html>
