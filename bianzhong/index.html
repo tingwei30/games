@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>编钟 · SJJ</title>
+<meta name="description" content="免费的多人小游戏：九口编钟轮流敲，照着前面的人敲一遍，再多加一下，越来越长。敲错的、想太久的，被头上那口大钟整个罩住。一台手机，一到十个人玩，不收钱。">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="../favicon-v2.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="../app-180-v2.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="编钟 · SJJ">
+<meta property="og:description" content="照着敲一遍，再多敲一下。敲错的，被头上那口大钟整个罩住。">
+<meta property="og:url" content="https://tingwei30.github.io/games/bianzhong/">
+<meta property="og:image" content="https://tingwei30.github.io/games/bianzhong/cover.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="860">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="./bianzhong-v1a.bin" as="fetch">
+<link rel="stylesheet" href="./bz.css?v=4679f3de">
+</head>
+<body data-m="boot">
+<canvas id="gl" role="img" aria-label="半夜的宫殿，中间一座三层的钟架，挂着九口刻着金字的青铜编钟，两边铜人托着横梁；头上吊着一口很大的钟"></canvas>
+<div id="ins" aria-hidden="true"></div>
+<header class="top"><b class="brand">编钟</b><a class="tb" href="../">撕卡</a><button class="tb" id="bRule" type="button">规则</button>
+  <button class="tb snd" id="bSnd" type="button" aria-pressed="true" aria-label="声音：开"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="w" d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<h1 class="ttl" id="ttl"><img src="./ttl.webp" width="615" height="331" alt="编钟"></h1>
+<div id="hud"><span id="hdS"></span><b id="hdN"></b><span id="hdT" role="status"></span><div id="tmr" aria-hidden="true"><i></i></div></div>
+<div id="dots" aria-hidden="true"></div>
+<b id="mil" aria-hidden="true"></b>
+<section id="fst" role="status"><b id="fsN"></b><span>先敲</span></section>
+<section id="sng" role="status"><b></b><span></span></section>
+<section id="stp" role="status"><img alt=""><p><b id="spN"></b><span id="spT"></span></p></section>
+<main id="panel" class="panel"></main>
+<p id="toast" class="toast" role="status"></p>
+<section id="sheet" class="sheet" hidden aria-label="规则"><div class="shh"><h2>规则</h2><button id="shEnd" type="button" hidden>结束这一局</button><button id="shX" type="button">关闭</button></div><div class="shb">
+  <p class="lead">免费玩，不收钱。只是好玩，请不要拿来赌钱。</p>
+  <h3>怎么玩</h3>
+  <p>九口编钟，轮流敲。头一个人随便敲一口；下一个人照着敲一遍，再多加一下；再下一个人敲两下，再加一下……越来越长。点哪一口，木槌就敲哪一口。</p>
+  <p>下面一排珠子，敲对一颗亮一颗，最后那颗「＋」是你要多加的那一下，加哪一口都可以。</p>
+  <p>每一下都有时间：轮到你的头一下 6 秒，后面每一下 3.5 秒，整串越长时间越短，最少 2.2 秒。时间快到，头上的绳子会一丝一丝断。</p>
+  <h3>谁赢</h3><p>敲错，或者想太久，头上的大钟整个罩下来，叫「罩住了」。最后加的那一下是谁加的，就是谁把他难倒，叫「一锤定音」，赢。输的人下一局先敲。</p>
+  <h3>几个人</h3><p>一到十个人，手机放在中间，或者一个传一个。一个人玩的时候，钟会自己多响一下，照着敲，看能敲对几下，会记下最多的一次。</p>
+  <h3>准吗</h3><p>谁先敲、一个人玩的时候钟自己加哪一口，都用安全的随机数抽。下一口是哪一口，画面和声音都不会偷偷提示。别人在旁边乱喊几号，那是你们自己的事。</p>
+  <p>电脑上：也可以按数字键 1 到 9。敲到一半切出去，这个人从头照着敲，时间重新算。</p>
+  <p>名字和纪录只存在这台设备的浏览器里。</p>
+  <p class="foot"><a href="https://sjjgroup.eth.limo/">看看 SJJ 网站</a></p></div></section>
+<div id="load"><b>编钟</b><i><s id="ldB"></s></i></div>
+<div class="msg net"><b>编钟</b><p>网络不太顺，还没有载入完。</p><a href="">再试一次</a></div>
+<div class="msg nogl"><b>编钟</b><p>这个浏览器开不了 3D 画面。请换成新版的 Chrome、Safari 或 Edge 再打开。</p><a href="../">去玩撕卡</a></div>
+<noscript><div class="msg on"><b>编钟</b><p>这个小游戏需要打开 JavaScript 才能玩。</p></div></noscript>
+<script src="./bz.js?v=b01b6bd8" defer></script>
+</body>
+</html>
