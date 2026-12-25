@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>十八铜人 · SJJ</title>
+<meta name="description" content="免费的多人小游戏：走进暗巷，十八个铜人一个接一个出拳，往反方向滑一下闪开，闯最多个的赢，被打中就飞出大门。一台手机，一到十个人玩，不收钱。">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="../favicon-v2.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="../app-180-v2.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="十八铜人 · SJJ">
+<meta property="og:description" content="十八个铜人轮流出拳，往反方向滑一下闪开；被打中就飞出大门，闯最多个的赢。">
+<meta property="og:url" content="https://tingwei30.github.io/games/tongren/">
+<meta property="og:image" content="https://tingwei30.github.io/games/tongren/cover.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="860">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="./tongren-v1a.bin" as="fetch">
+<link rel="stylesheet" href="./tr.css?v=2b11b901">
+</head>
+<body data-m="boot">
+<canvas id="gl" role="img" aria-label="半夜的石巷，两边火把，一尊比人高的铜罗汉站在前面，眼睛慢慢亮起来"></canvas>
+<div id="ins" aria-hidden="true"></div>
+<header class="top"><b class="brand">十八铜人</b><a class="tb" href="../">撕卡</a><button class="tb" id="bRule" type="button">规则</button>
+  <button class="tb snd" id="bSnd" type="button" aria-pressed="true" aria-label="声音：开"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="w" d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<h1 class="ttl" id="ttl"><img src="./ttl.webp" width="628" height="338" alt="十八铜人"></h1>
+<div id="hud"><b id="hdN"></b><span id="hdT"></span><span id="hdB"></span></div>
+<i id="sw" aria-hidden="true"></i>
+<b id="nr" aria-hidden="true">险！</b>
+<div id="hint" aria-hidden="true"><svg viewBox="0 0 120 120"><g><path d="M14 60h88M70 26l34 34-34 34"/><path d="M14 60h88M70 26l34 34-34 34"/></g></svg><b id="hiT"></b></div>
+<section id="stp" role="status"><img alt=""><p><b id="spN"></b><span id="spT"></span></p></section>
+<main id="panel" class="panel"></main>
+<p id="toast" class="toast" role="status"></p>
+<section id="sheet" class="sheet" hidden aria-label="规则"><div class="shh"><h2>规则</h2><button id="shEnd" type="button" hidden>结束这一局</button><button id="shX" type="button">关闭</button></div><div class="shb">
+  <p class="lead">免费玩，不收钱。只是好玩，请不要拿来赌钱。</p>
+  <h3>怎么玩</h3>
+  <p>一台手机传着玩，轮到谁，谁就拿着手机走进巷子。铜人的眼睛一亮，手往后一拉，就知道他要往哪里打。手指在画面中间往反方向滑一下，就闪开了（不要从最边边开始滑，手机会以为你要回上一页）。</p>
+  <p>拳头从左边来，往右滑；从右边来，往左滑。棍子扫头，往下滑，蹲下去；棍子扫脚，往上滑，跳起来。拿着棍子的只会扫，空着手的只会出拳，远远就看得出来。</p>
+  <p>每个铜人只能滑一下，滑错方向、没有滑、滑得太慢，都会被打中，整个人飞出大门，换下一个人。越后面出手越快。</p>
+  <h3>谁赢</h3><p>闯过最多个的是「铜人王」。一样多，就比谁平均闪得快。最早飞出去的那一个，下一局第一个闯。</p>
+  <h3>几个人</h3><p>一到十个人。一个人玩，就看你能闯几个，十八个全部闯过，可以踢一下大钟。</p>
+  <h3>公平吗</h3><p>每个人遇到的次序不一样，都是临时抽的；但是四种招数一样多、一样快，所以一样难。中途切出去或者关掉，回来从同一个铜人接着，剩下的招会重新抽。</p>
+  <p>电脑上：用四个箭头键。</p>
+  <p>名字和纪录只存在这台设备的浏览器里。</p>
+  <p class="foot"><a href="https://sjjgroup.eth.limo/">看看 SJJ 网站</a></p></div></section>
+<div id="load"><b>十八铜人</b><i><s id="ldB"></s></i></div>
+<div class="msg net"><b>十八铜人</b><p>网络不太顺，还没有载入完。</p><a href="">再试一次</a></div>
+<div class="msg nogl"><b>十八铜人</b><p>这个浏览器开不了 3D 画面。请换成新版的 Chrome、Safari 或 Edge 再打开。</p><a href="../">去玩撕卡</a></div>
+<noscript><div class="msg on"><b>十八铜人</b><p>这个小游戏需要打开 JavaScript 才能玩。</p></div></noscript>
+<script src="./tr.js?v=7b2e87cd" defer></script>
+</body>
+</html>

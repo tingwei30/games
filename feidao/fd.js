@@ -584,7 +584,7 @@ class FSnd{
   /* 隔不到 d 秒又叫：不理 */
   _gap(k,d){const t=this.t;if(t-(this.gp[k]==null?-9:this.gp[k])<d)return true;this.gp[k]=t;return false}
   /* 喇叭还要慢多少秒（蓝牙会很久）；没开声音就是 0 */
-  lag(){const c=this.c;return c&&this.live()?Math.min(.35,c.outputLatency||c.baseLatency||.01):0}
+  lag(){const c=this.c,ok=v=>v>0&&v<.5;return c&&this.live()?Math.min(.35,ok(c.outputLatency)?c.outputLatency:ok(c.baseLatency)?c.baseLatency:.01):0}  // 手机会乱报（负的、好几秒、不是数字）：0 到半秒之间才算数
   /* 开关 */
   start(){this.kick=performance.now();if(!this.on||this.o.ctx)return;this._ck();if(!this.c||this.c.state==='closed')this._new();const c=this.c;if(!c)return;if(!this.hid&&c.state!=='running'){c.resume().catch(()=>{});if(!this.tk)this.tk=setTimeout(()=>{this.tk=0;if(this.c===c&&c.state!=='running')this.wake(500)},700)}  // 碰了还叫不醒，就在这一碰里面另外开一个（iPhone 要有人碰屏幕才准响，一秒内都算），两个一起等，谁先醒用谁
     if(!this.ls){this.ls=1;for(const e of['pointerup','touchend','click','keydown'])window.addEventListener(e,()=>this.start(),{capture:true,passive:true})}if(this.want&&!this.as)this._am()}  // 来电打断之后，点一下屏幕就接回来
