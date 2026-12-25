@@ -445,7 +445,7 @@ function crack(px,py,sz=1){const w=Math.min(1150,Math.round(G.cw*2)),q=w/G.cw,h=
 class JSnd{
   static HIT={ui:.01,card:.01,swish:.09,tick:.01,draw:.012,go:.005,kn:.005,pad:.002,rel:.002,creak:.05,look:.05,fake:.035,scan:.2,zap:.3,drop:.012,back:.36,slo:.02,grab:.06,win:.6,stone:1,bad:.02,rec:.01};
   /* 每样东西多大声 */
-  static G={tk:.5,sw:.17,tt:.9,dw:.55,pd:.4,rl:.3,dr:.5,cy:.36,kn:.65,gh:.2,rn:.3,ck:.55,lk:.9,fk:.4,sc:.42,zp:.37,dp:.66,bk:.5,wi:.034,fl:.1,fr:.05,hb:.16,hn:.045,sl:.32,gr:.62,wk:.95,hr:.42,st:.7,bd:.5,cd:.7,be:.27};
+  static G={tk:.5,sw:.17,tt:.9,dw:.55,pd:.4,rl:.3,dr:.5,cy:.36,kn:.65,gh:.2,rn:.3,ck:.55,lk:.9,fk:.4,sc:.42,zp:.22,dp:.66,bk:.5,wi:.034,fl:.1,fr:.05,hb:.16,hn:.045,sl:.32,gr:.62,wk:.95,hr:.42,st:.7,bd:.5,cd:.7,be:.27};
   /* 好几个版本并排：[几个, 每个几秒] */
   static SL={tk:[4,.12],tt:[4,.14],pd:[15,.18],rl:[5,.1],dr:[4,.8],kn:[12,.55],gh:[4,.16],rn:[5,2.4],dp:[3,1.3],cd:[2,.4],be:[2,.7]};
   static SR={wi:24000,fl:24000,fr:24000,hb:24000,hn:24000,sw:32000,sl:32000,hr:32000,rn:32000};
@@ -680,7 +680,7 @@ class JSnd{
       for(let i=0;i<n;i++){let x=i<m?s[i]:0;for(let k=0;k<4;k++){const a=A[k],b=a.b,v=b[a.i],y=v-a.q*x;b[a.i]=x+a.q*y;if(++a.i>=b.length)a.i=0;x=y}let S=0;for(let k=0;k<8;k++){z[k]+=(B[k][p[k]]-z[k])*(1-dm);S+=w[k]=z[k]*g[k]}S*=.25;x*=.35;for(let k=0;k<8;k++){B[k][p[k]]=w[k]-S+x;if(++p[k]>=X[k])p[k]=0}
         L[i]=w[0]-w[2]+w[4]-w[6];Q[i]=w[1]-w[3]+w[5]-w[7];if((i&511)===511)yield}return o},
     /* 把 s 加进 d：从第 t 秒开始，左右各多大 */
-    add=function*(d,s,t,l,r=l){const i0=t*SR|0;for(const h of[0,1]){const D=d[h],S=s.length>1?s[h]:s[0]||s,g=h?r:l,n=min(S.length,D.length-i0);for(let i=0;i<n;i++)D[i0+i]+=S[i]*g;yield}};
+    add=function*(d,s,t,l,r=l){const i0=t*SR|0;for(const h of[0,1]){const D=d[h],S=s.length>2?s:s[h]||s[0],g=h?r:l,n=min(S.length,D.length-i0);for(let i=0;i<n;i++)D[i0+i]+=S[i]*g;yield}};
     return{SR,rn,U,buf,flt,mode,bank,burst,nw,skin,stick,sub,lvl,lim,end,cut,ev,thud,seg,roam,hall,add}}
   /* 收尾：压厚一点，往前看的限幅，最后慢慢收干净 */
   static*fin(k,d,fd,q=1.15,th=.62){yield*k.lvl(d,0,d[0].length,0,1,q);yield*k.lim(d,th,.16);return yield*k.end(d,fd)}

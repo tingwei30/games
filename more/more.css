@@ -18,4 +18,4 @@ main{display:grid;gap:32px;margin-top:24px}
 .d{display:block;margin-top:4px;color:var(--ink);font-size:1rem;text-wrap:pretty}
 footer{margin-top:40px;font-size:.9375rem}
 footer a{display:inline-block;padding:10px 0;color:var(--gold2);text-underline-offset:4px}
-@media (min-width:760px){main{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 32px}.g:first-child{grid-column:1/-1}.g:first-child img{aspect-ratio:21/9}.g[href*=shimiao]:first-child img{object-position:50% 62%}}
+@media (min-width:760px){main{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 32px}.g:first-child{grid-column:1/-1}.g:first-child img{aspect-ratio:21/9}.g[href*=jinchan]:first-child img{object-position:50% 40%}}

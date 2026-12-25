@@ -492,7 +492,7 @@ class MSnd{
   /* 五颗宝石、五道环：宫商角徵羽，几倍 */
   static F5=[1,9/8,5/4,3/2,5/3];
   /* 每样东西多大声 */
-  static G={tk:.45,cd:0.62,sh:0.17,tt:0.92,dw:0.48,pd:.61,of:.3,rd:0.4,gg:0.42,sc:.78,bt:1,s1:.082,s2:.11,s3:.055,s4:.05,m1:.2,m2:.09,st:.72,op:0.5,rk:.5,rc:.6,wh:.075,nr:.67,lk:1,lb:0.42,tn:0.43,ek:.5,ex:.62,cy:.4,sm:.34,gz:.3,fr:.84,bd:.5,wr:0.62,wn:0.6,wl:.4,nc:.365,dr:.5,rr:.21,ye:.04,fl:.045,ji:.05};
+  static G={tk:.45,cd:0.62,sh:0.17,tt:0.92,dw:0.48,pd:.61,of:.3,rd:0.4,gg:0.42,sc:.78,bt:1,s1:.082,s2:.11,s3:.055,s4:.05,m1:.2,m2:.09,st:.72,op:0.5,rk:.5,rc:.6,wh:.075,nr:.67,lk:1,lb:0.42,tn:0.43,ek:.5,ex:.62,cy:.35,sm:.34,gz:.3,fr:.84,bd:.5,wr:0.62,wn:0.6,wl:.4,nc:.365,dr:.5,rr:.21,ye:.04,fl:.045,ji:.05};
   /* 好几个版本并排：[几个, 每个几秒] */
   static SL={tk:[4,.12],tt:[4,.14],cd:[2,.4],pd:[10,.7],of:[5,.2],sc:[3,.3],st:[5,1.3],rk:[8,.08],rc:[3,.16],nr:[2,.4],lk:[3,.4],wr:[5,1.1],dr:[3,.8],rr:[2,.7]};
   static SR={ye:24000,fl:24000,ji:24000,s1:24000,s2:24000,s3:24000,s4:24000,m1:24000,m2:24000,wh:24000,sh:32000};
@@ -734,8 +734,8 @@ class MSnd{
     hall=function*(s,sec,rt,dm=.24){const n=sec*SR|0,o=buf(sec,2),X=[1103,1361,1699,2039,2503,3001,3571,4177].map(v=>v*SR/32000|0),B=X.map(v=>new Float32Array(v)),p=new Int32Array(8),z=new Float32Array(8),w=new Float32Array(8),g=X.map(v=>pow(10,-3*v/SR/rt)),A=[[113,.6],[241,.6],[373,.58],[557,.56]].map(([v,q])=>({b:new Float32Array(v*SR/32000|0),i:0,q})),[L,Q]=o,m=s.length;
       for(let i=0;i<n;i++){let x=i<m?s[i]:0;for(let k=0;k<4;k++){const a=A[k],b=a.b,v=b[a.i],y=v-a.q*x;b[a.i]=x+a.q*y;if(++a.i>=b.length)a.i=0;x=y}let S=0;for(let k=0;k<8;k++){z[k]+=(B[k][p[k]]-z[k])*(1-dm);S+=w[k]=z[k]*g[k]}S*=.25;x*=.35;for(let k=0;k<8;k++){B[k][p[k]]=w[k]-S+x;if(++p[k]>=X[k])p[k]=0}
         L[i]=w[0]-w[2]+w[4]-w[6];Q[i]=w[1]-w[3]+w[5]-w[7];if((i&511)===511)yield}return o},
-    /* 把 s 加进 d：从第 t 秒开始，左右各多大 */
-    add=function*(d,s,t,l,r=l){const i0=t*SR|0;for(const h of[0,1]){const D=d[h],S=s.length>1?s[h]:s[0]||s,g=h?r:l,n=min(S.length,D.length-i0);for(let i=0;i<n;i++)D[i0+i]+=S[i]*g;yield}};
+    /* 把 s 加进 d：从第 t 秒开始，左右各多大。s 可以是 [左, 右]、[一条]，或者直接一条单声道 */
+    add=function*(d,s,t,l,r=l){const i0=t*SR|0;for(const h of[0,1]){const D=d[h],S=s.length>2?s:s[h]||s[0],g=h?r:l,n=min(S.length,D.length-i0);for(let i=0;i<n;i++)D[i0+i]+=S[i]*g;yield}};
     return{SR,rn,U,buf,flt,mode,bank,burst,nw,skin,stick,sub,lvl,lim,end,cut,ev,thud,seg,roam,hall,add}}
   /* 收尾：压厚一点，往前看的限幅，最后慢慢收干净 */
   static*fin(k,d,fd,q=1.15,th=.62){yield*k.lvl(d,0,d[0].length,0,1,q);yield*k.lim(d,th,.16);return yield*k.end(d,fd)}
@@ -839,7 +839,7 @@ class MSnd{
     /* 金乌长啸：先是喉咙里一颤，一口气冲上去，在最高的地方张开、停住，再慢慢落下来。左右两根气管，差一点点；远处的宫殿应两声 */
     *cy(k){const SR=k.SR,d=k.buf(4,2),m=new Float32Array(2.2*SR|0),n=1.95*SR|0,P=k.seg([[0,700],[.05,960],[.15,1174.7],[.4,1300],[.6,1480],[1.2,1486],[1.5,1174.7],[1.95,900]]),E=k.seg([[0,0],[.035,.7],[.12,.62],[.55,1],[1.15,.92],[1.5,.5],[1.95,0]]),B=[[1500,1.6,.5],[2700,2,.42],[4100,2.4,.24]].map(([f,q,g])=>{const F=k.flt();F.set(f,q);return[F,g]});
       for(const[dt,g]of[[1,1],[1.0065,.5]]){const j=k.roam(9),q=k.roam(3),N=[k.flt(),k.flt(),k.flt()];let ph=k.U(0,6),a=0,e=0,f=700,v=0;for(let i=0;i<n;i++){if((i&31)===0){const t=i/SR;v+=6.28318*(5.4+.5*q())*32/SR;f=P(t)*dt*(1+.005*j()+.011*min(1,max(0,t-.35)*2)*sin(v));e=E(t)*(1+.09*j())*(1-.45*exp(-t/.09)*(.5+.5*sin(6.28318*31*t)))*g;N.forEach((F,h)=>F.set(min(f*(h+1),SR*.42),[8,7,6][h]))}a+=(e-a)*.006;ph+=6.28318*f/SR;const x=k.rn(),b=.35+.65*a,y=(sin(ph)+.52*b*sin(2*ph+.6)+.34*b*b*sin(3*ph+1.2)+.16*b*b*sin(4*ph+.3)+.08*b*b*sin(5*ph+2))*.5+N[0].bp(x)*1.4+N[1].bp(x)*.9+N[2].bp(x)*.6+x*.03;m[i]+=y*a;if((i&1023)===1023)yield}}
-      for(let i=0;i<m.length;i++){let y=m[i]*.5;for(const[F,g]of B)y+=F.bp(m[i])*g;m[i]=y;if((i&4095)===4095)yield}yield*k.add(d,m,0,.8);yield*MSnd.shan(k,d,[[.29,.3,-.6],[.47,.22,.65]],2600);yield*k.add(d,yield*k.hall(m,4,2.8,.28),.03,.75);return yield*MSnd.fin(k,d,.9,1.25,.6)},
+      for(let i=0;i<m.length;i++){let y=m[i]*.5;for(const[F,g]of B)y+=F.bp(m[i])*g;m[i]=y;if((i&4095)===4095)yield}yield*k.add(d,m,0,.8);yield*MSnd.shan(k,d,[[.29,.3,-.6],[.47,.22,.65]],2600);yield*k.add(d,yield*k.hall(m,4,2.8,.28),.03,.5);return yield*MSnd.fin(k,d,.9,1.25,.6)},
     /* 大片的金属亮起来：满天的星一颗一颗点着，从低到高越来越多，最后一整片都在响，再慢慢远去 */
     *sm(k){const U=k.U,d=k.buf(4.8,2);for(let i=0;i<70;i++){const x=(i+U(0,1))/70,t=.02+2.9*pow(x,.8),g=(.35+.65*sin(3.1416*min(1,x*1.05)))*U(.3,1),o=MSnd.F5[U(0,5)|0]*[.5,1,2,4][min(3,(U(0,2)+2.2*x)|0)],f=587.3*o,p=U(-.95,.95),T=U(.9,1.8)/(1+f/4000);for(const[r,a,s]of[[1,1,1],[1.0028,.7,.95],[2.79,.5,.5],[5.38,.18,.24]]){k.mode(d,t,f*r*U(.9993,1.0007),g*a*.14,T*s,{a:.004,p,c:U(0,1)<.5});yield}}for(const p of[-.7,.7])yield*MSnd.feng(k,d,.1,4,[[3800,7600,.9,.035],[1500,2600,1,.02]],x=>pow(max(0,sin(3.1416*pow(x,.8))),1.6),p);return yield*MSnd.dian(k,d,.5,2.8,1.6,1.25,.6)},
     /* 差最远：那一道环从天上掉下来「呼——哐啷！」，弹一下，然后像硬币一样打转。

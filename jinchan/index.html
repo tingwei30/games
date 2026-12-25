@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>金蟾吐钱 · SJJ</title>
+<meta name="description" content="免费的多人小游戏：一盘金币只给看三秒，金蟾一口全部吞掉，大家猜有几枚。然后它一枚一枚吐出来，月亮上的数字跟着跳，最接近的赢，差最远的名牌被舌头卷走。一台手机，一到十个人玩，不收钱。">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="../favicon-v2.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="../app-180-v2.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="金蟾吐钱 · SJJ">
+<meta property="og:description" content="金币只给看三秒，金蟾一口吞掉。猜有几枚？它一枚一枚吐给你看！">
+<meta property="og:url" content="https://tingwei30.github.io/games/jinchan/">
+<meta property="og:image" content="https://tingwei30.github.io/games/jinchan/cover.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="860">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="./jinchan-v1a.bin" as="fetch">
+<link rel="stylesheet" href="./jc.css?v=07f219f8">
+</head>
+<body data-m="boot">
+<canvas id="gl" role="img" aria-label="半夜的荷塘，一只很大的金蟾蹲在金币堆上，背后一轮大月亮，前面一个荷叶盘装着金币"></canvas>
+<div id="ins" aria-hidden="true"></div>
+<header class="top"><b class="brand">金蟾吐钱</b><a class="tb" href="../">撕卡</a><button class="tb" id="bRule" type="button">规则</button>
+  <button class="tb snd" id="bSnd" type="button" aria-pressed="true" aria-label="声音：开"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="w" d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<h1 class="ttl" id="ttl"><img src="./ttl.webp" width="809" height="222" alt="金蟾吐钱"></h1>
+<div id="pip" role="status"><b id="ppN"></b></div>
+<section id="blt" hidden><div id="crn" aria-hidden="true"></div><div class="bv"><div id="bw"></div></div><p id="bsT" role="status"></p></section>
+<section id="tag"><b id="tgN"></b><span id="tgT"></span></section>
+<section id="stp" role="status"><img alt=""><p><b id="spN"></b><span id="spT"></span></p></section>
+<main id="panel" class="panel"></main>
+<p id="toast" class="toast" role="status"></p>
+<section id="sheet" class="sheet" hidden aria-label="规则"><div class="shh"><h2>规则</h2><button id="shEnd" type="button" hidden>结束这一局</button><button id="shX" type="button">关闭</button></div><div class="shb">
+  <p class="lead">免费玩，不收钱。只是好玩，请不要拿来赌钱。</p>
+  <h3>怎么玩</h3>
+  <p>金币哗啦啦掉进荷叶盘，只给看三秒，金蟾就一口全部吞掉。有几枚？大家轮流猜，一个人猜一个数字，猜过的数字别人不能再猜。</p>
+  <p>全部猜好，金蟾一枚一枚吐出来，月亮上的数字跟着跳。皇冠永远戴在现在最接近的那个人头上，数字越跳越多，皇冠就一直换人。</p>
+  <h3>谁赢</h3><p>离答案最近的「最准」，只差一枚叫「神眼」，刚刚好就是「一枚不差」！离得最远的「差最远」，名牌会被舌头卷走。一样近的话，猜少的那一位赢。</p>
+  <h3>它停下来，是不是吐完了</h3><p>不一定！它最爱装。听到「嗝」一声，才是真的没有了。它会不会装、停在第几枚，都是随机的，跟大家猜什么没有关系。</p>
+  <h3>公平吗</h3><p>有几枚，是金币掉下来以前就随机定好的，十八到八十八枚，每个数字机会一样大。每一枚都看得到至少差不多一半，不会整枚藏在下面。</p>
+  <h3>几个人</h3><p>一到十个人，一台手机轮流猜。第一局抽签决定谁先猜，之后上一局差最远的最后猜，可以先听别人猜多少。一个人玩，就看你能不能越来越准。</p>
+  <p>看金币的时候切出去，会换一堆新的。</p>
+  <p>电脑上：左右键一次加减一枚，按回车确定。</p>
+  <p>名字和纪录只存在这台设备的浏览器里。</p>
+  <p class="foot"><a href="https://sjjgroup.eth.limo/">看看 SJJ 网站</a></p></div></section>
+<div id="load"><b>金蟾吐钱</b><i><s id="ldB"></s></i></div>
+<div class="msg net"><b>金蟾吐钱</b><p>网络不太顺，还没有载入完。</p><a href="">再试一次</a></div>
+<div class="msg nogl"><b>金蟾吐钱</b><p>这个浏览器开不了 3D 画面。请换成新版的 Chrome、Safari 或 Edge 再打开。</p><a href="../">去玩撕卡</a></div>
+<noscript><div class="msg on"><b>金蟾吐钱</b><p>这个小游戏需要打开 JavaScript 才能玩。</p></div></noscript>
+<script src="./jc.js?v=e23174ea" defer></script>
+</body>
+</html>
