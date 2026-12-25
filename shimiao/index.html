@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>十秒 · SJJ</title>
+<meta name="description" content="免费的多人小游戏：大家一起按住，看着数字走三秒，金兽一口咬住，心里接着数，觉得十秒就放手。最接近的赢，刚好 10.00 就是分秒不差。一台手机，一到十个人玩，不收钱。">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="../favicon-v2.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="../app-180-v2.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="十秒 · SJJ">
+<meta property="og:description" content="数字走三秒就被金兽一口咬住，觉得十秒就放手。最接近的赢！">
+<meta property="og:url" content="https://tingwei30.github.io/games/shimiao/">
+<meta property="og:image" content="https://tingwei30.github.io/games/shimiao/cover.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="860">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="./shimiao-v1a.bin" as="fetch">
+<link rel="stylesheet" href="./sm.css?v=176b41e6">
+</head>
+<body data-m="boot">
+<canvas id="gl" role="img" aria-label="半夜的观星台，一头金兽驮着一座比人还高的浑天仪，嘴里咬着四个会转的数字"></canvas>
+<div id="ins" aria-hidden="true"></div>
+<header class="top"><b class="brand">十秒</b><a class="tb" href="../">撕卡</a><button class="tb" id="bRule" type="button">规则</button>
+  <button class="tb snd" id="bSnd" type="button" aria-pressed="true" aria-label="声音：开"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="w" d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<h1 class="ttl" id="ttl"><img src="./ttl.webp" width="621" height="328" alt="十秒"></h1>
+<div id="hud"><b id="hdN"></b><span id="hdT"></span></div>
+<b id="say" role="status"></b>
+<section id="res" role="status"><b id="rsN"></b><span id="rsT"></span></section>
+<p id="tip"><span id="tpT"></span></p>
+<div id="pads"></div>
+<section id="stp" role="status"><img alt=""><p><b id="spN"></b><span id="spT"></span></p></section>
+<main id="panel" class="panel"></main>
+<p id="toast" class="toast" role="status"></p>
+<section id="sheet" class="sheet" hidden aria-label="规则"><div class="shh"><h2>规则</h2><button id="shEnd" type="button" hidden>结束这一局</button><button id="shX" type="button">关闭</button></div><div class="shb">
+  <p class="lead">免费玩，不收钱。只是好玩，请不要拿来赌钱。</p>
+  <h3>怎么玩</h3>
+  <p>每个人用一根手指按住自己那颗宝石。全部按好，大钟「咚」一声，金兽嘴里的数字开始走：一秒、两秒、三秒，然后它「哐」一口咬住，再也看不到。</p>
+  <p>不要放手，心里接着数。觉得刚好十秒，就放手，你那几道环会马上停住。</p>
+  <p>全部放手以后，金兽张开嘴，一只金乌沿着大圈往上飞，数字跟着跑，在每个人放手的地方停一下。飞过最高那颗珠子，就是超过十秒了。</p>
+  <h3>谁赢</h3><p>离 10.00 秒最近的「最准」，差 0.05 秒以内叫「神准」。离得最远的「差最远」。一样近的话，没超过十秒的赢。刚好 10.00 秒，就是「分秒不差」！</p>
+  <h3>几个人</h3><p>一到十个人。一次最多五个人一起按，因为苹果手机最多认五根手指，手掌不要碰到画面。六个人以上先抽签分两批，两批的成绩放在一起比。一个人玩，就看你能不能越来越准。</p>
+  <h3>准吗</h3><p>时间照手指离开画面的那一刻算，手机慢一点也不影响。环转得快还是慢，每一局都不一样，跟过了几秒没有关系，不要被它骗了。</p>
+  <p>还没咬住就放手，大家重来。按到二十秒，自动停。中途切出去，那一批重来。</p>
+  <p>电脑上：按住 1 到 5 的数字键，一个人一颗；一个人玩按住空格键。</p>
+  <p>名字和纪录只存在这台设备的浏览器里。</p>
+  <p class="foot"><a href="https://sjjgroup.eth.limo/">看看 SJJ 网站</a></p></div></section>
+<div id="load"><b>十秒</b><i><s id="ldB"></s></i></div>
+<div class="msg net"><b>十秒</b><p>网络不太顺，还没有载入完。</p><a href="">再试一次</a></div>
+<div class="msg nogl"><b>十秒</b><p>这个浏览器开不了 3D 画面。请换成新版的 Chrome、Safari 或 Edge 再打开。</p><a href="../">去玩撕卡</a></div>
+<noscript><div class="msg on"><b>十秒</b><p>这个小游戏需要打开 JavaScript 才能玩。</p></div></noscript>
+<script src="./sm.js?v=7e6721a6" defer></script>
+</body>
+</html>
