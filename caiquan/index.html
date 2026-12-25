@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>猜拳擂台 · SJJ</title>
+<meta name="description" content="免费的多人小游戏：手机平放中间，两个人面对面猜拳。鼓敲三下，金手玉手在擂台上对撞，裂三格，整只手炸碎。一台手机，一到八个人玩，不收钱。">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="../favicon-v2.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="../app-180-v2.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="猜拳擂台 · SJJ">
+<meta property="og:description" content="鼓敲三下，石头、剪刀、布。金手玉手对撞，裂三格就炸碎。人多打淘汰赛，最后一个是擂主。">
+<meta property="og:url" content="https://tingwei30.github.io/games/caiquan/">
+<meta property="og:image" content="https://tingwei30.github.io/games/caiquan/cover.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="860">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="./hand-v2a.bin" as="fetch">
+<link rel="stylesheet" href="./cq.css?v=0a2c5243">
+</head>
+<body data-m="boot">
+<canvas id="gl" role="img" aria-label="黑色大理石的擂台，一只金甲手和一只玉甲手面对面握着拳"></canvas>
+<div id="ins" aria-hidden="true"></div>
+<header class="top"><b class="brand">猜拳擂台</b><a class="tb" href="../">撕卡</a><button class="tb" id="bRule" type="button">规则</button>
+  <button class="tb snd" id="bSnd" type="button" aria-pressed="true" aria-label="声音：开"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="w" d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<h1 class="ttl" id="ttl"><img src="./ttl.webp" width="976" height="269" alt="猜拳擂台"></h1>
+<div id="halves" hidden>
+<section class="half b" id="half_b"><p class="wd" id="wd_b" aria-hidden="true"><img alt=""></p><div class="rs" id="rs_b" role="status"></div>
+  <div class="bar" id="bar_b"><p class="inf"><b class="who" id="who_b"></b><span class="hp" id="hp_b"><i></i><i></i><i></i></span><span class="hs" id="hs_b"></span></p>
+  <div class="mds" id="mds_b"><p class="md"><img data-src="./m0b.webp" alt=""><b>石头</b><kbd>J</kbd></p><p class="md"><img data-src="./m1b.webp" alt=""><b>剪刀</b><kbd>K</kbd></p><p class="md"><img data-src="./m2b.webp" alt=""><b>布</b><kbd>L</kbd></p></div></div></section>
+<section class="half a" id="half_a"><p class="wd" id="wd_a" aria-hidden="true"><img alt=""></p><div class="rs" id="rs_a" role="status"></div>
+  <div class="bar" id="bar_a"><p class="inf"><b class="who" id="who_a"></b><span class="hp" id="hp_a"><i></i><i></i><i></i></span><span class="hs" id="hs_a"></span></p>
+  <div class="mds" id="mds_a"><p class="md"><img data-src="./m0a.webp" alt=""><b>石头</b><kbd>A</kbd></p><p class="md"><img data-src="./m1a.webp" alt=""><b>剪刀</b><kbd>S</kbd></p><p class="md"><img data-src="./m2a.webp" alt=""><b>布</b><kbd>D</kbd></p></div></div></section>
+<div class="mid"><b id="tag"></b><button id="bOut" type="button">返回</button></div>
+</div>
+<section id="fate" role="status"><img data-src="./los.webp" alt="投降"><p><b id="loN"></b><span id="loT"></span></p></section>
+<section id="win" role="status"><img data-src="./win.webp" alt="擂主"><p><b id="wnN"></b><span id="wnT"></span></p></section>
+<main id="panel" class="panel"></main>
+<p id="toast" class="toast" role="status"></p>
+<section id="sheet" class="sheet" hidden aria-label="规则"><div class="shh"><h2>规则</h2><button id="shX" type="button">关闭</button></div><div class="shb">
+  <p class="lead">免费玩，不收钱。只是好玩，请不要拿来赌钱。</p>
+  <h3>怎么玩</h3>
+  <p>手机平放在桌子中间，两个人面对面坐，各管自己这一边的三块牌：石头、剪刀、布。</p>
+  <p>鼓敲三下。敲到「布」那一刻，你这边亮着哪一块，就出哪一块。敲以前随便换，手指滑来滑去骗对方也可以。</p>
+  <p>石头砸剪刀，剪刀剪布，布包石头。输的那只手裂一格，裂三格就碎，这一场输了。</p>
+  <h3>平手</h3><p>平手不算完：下一拳裂两格，再平手就裂三格，一拳定胜负。鼓也越敲越快。</p>
+  <h3>几个人</h3>
+  <p>两个人：一局一局打，记赢几局。三到八个人：淘汰赛，对手用抽的，人数是单数就有一个人轮空。最后剩下的是擂主，最快倒下的举白旗。</p>
+  <p>一个人：打铁甲人。他出拳以前手指会先动一下，看准了马上换牌。越后面他动得越晚，也越会骗你。</p>
+  <h3>公平吗</h3><p>两边一样，没有暗中帮谁。铁甲人出什么、对手和轮空怎么排，都用浏览器的安全随机数抽，不会偷看你的牌。</p>
+  <p>电脑上：左边的人按 A、S、D，右边的人按 J、K、L。</p>
+  <p>名字和成绩只存在这台设备的浏览器里。</p>
+  <p class="foot"><a href="https://sjjgroup.eth.limo/">看看 SJJ 网站</a></p></div></section>
+<div id="load"><b>猜拳擂台</b><i><s id="ldB"></s></i></div>
+<div class="msg net"><b>猜拳擂台</b><p>网络不太顺，还没有载入完。</p><a href="">再试一次</a></div>
+<div class="msg nogl"><b>猜拳擂台</b><p>这个浏览器开不了 3D 画面。请换成新版的 Chrome、Safari 或 Edge 再打开。</p><a href="../">去玩撕卡</a></div>
+<noscript><div class="msg on"><b>猜拳擂台</b><p>这个小游戏需要打开 JavaScript 才能玩。</p></div></noscript>
+<script src="./cq.js?v=187a45b8" defer></script>
+</body>
+</html>

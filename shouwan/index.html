@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>掰手腕 · SJJ</title>
+<meta name="description" content="免费的多人小游戏：手机平放在桌子中间，两个人面对面狂点，把对方的手背砸到石桌上。人多就打淘汰赛。不收钱。">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="../favicon-v2.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="../app-180-v2.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="掰手腕 · SJJ">
+<meta property="og:description" content="手机平放在桌子中间，两个人面对面狂点，把对方的手背砸到石桌上。">
+<meta property="og:url" content="https://tingwei30.github.io/games/shouwan/">
+<meta property="og:image" content="https://tingwei30.github.io/games/shouwan/cover.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="860">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="./arms-v2a.bin" as="fetch">
+<link rel="stylesheet" href="./sw.css?v=13ab6580">
+</head>
+<body data-m="boot">
+<canvas id="gl" role="img" aria-label="石桌上两只臂甲在掰手腕，一只金的，一只翡翠的"></canvas>
+<header class="top"><b class="brand">掰手腕</b><a class="tb" href="../">撕卡</a><button class="tb" id="bRule" type="button">规则</button>
+  <button class="tb snd" id="bSnd" type="button" aria-pressed="true" aria-label="声音：开"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="w" d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<h1 id="ttl" class="ttl"><img src="./ttl.webp" alt="掰手腕" width="1026" height="367"></h1>
+<div id="halves" hidden>
+<section class="half b" id="half_b"><div class="say" id="say_b" role="status"></div><div class="pad" id="pad_b"><span>按住</span></div>
+  <div class="ft"><b class="who" id="who_b"></b><span class="rt"><i id="rate_b">0</i> 下 / 秒</span><div class="tug"><i class="w" id="win_b"></i><i class="l" id="los_b"></i><s></s></div></div></section>
+<section class="half a" id="half_a"><div class="say" id="say_a" role="status"></div><div class="pad" id="pad_a"><span>按住</span></div>
+  <div class="ft"><b class="who" id="who_a"></b><span class="rt"><i id="rate_a">0</i> 下 / 秒</span><div class="tug"><i class="w" id="win_a"></i><i class="l" id="los_a"></i><s></s></div></div></section>
+<div class="mid"><b id="tag"></b><button id="bOut" type="button">返回</button></div>
+<p id="kbd" class="kbd" hidden>电脑上：左边按 A，右边按 L。先一起按住，开打以后狂按。</p>
+</div>
+<main id="panel" class="panel"></main>
+<p id="toast" class="toast" role="status"></p>
+<section id="sheet" class="sheet" hidden aria-label="规则"><div class="shh"><h2>规则</h2><button id="shX" type="button">关闭</button></div><div class="shb">
+  <p class="lead">免费玩，不收钱。只是好玩，请不要拿来赌钱。</p>
+  <h3>怎么玩</h3>
+  <p>手机平放在桌子中间，两个人面对面坐，各管自己这一半画面。</p>
+  <p>先一起按住，等三、二、一。看到「开！」就狂点自己这一半，点得越快越有力。可以两只手一起点。</p>
+  <p>每个人都有一条横条，往自己左手边拉满，就把对方的手背砸到石桌上，赢了。</p>
+  <h3>锣响</h3><p>打到一半会敲锣，之后两秒半，两边的力气都加倍。什么时候响，开打之前就抽好了。</p>
+  <h3>几个人</h3>
+  <p>两个人：一局一局打，记赢几局。三到十个人：淘汰赛，对手用抽的，人数是单数就有一个人轮空。最后剩下的那个是擂主。</p>
+  <p>一个人：挑战石像，一关比一关快。</p>
+  <h3>公平吗</h3><p>两边用同一条算法，没有暗中帮谁。越靠近桌面越难往下压，所以快输了也扳得回来，这对两边一样。打得越久，手越容易滑，分得出胜负。</p>
+  <p>几根手指同时拍下去，只算一下，所以手指多没有便宜占。每个人用一两根手指就好，太多根，手机会认不出来。</p>
+  <p>对手和轮空都用浏览器的安全随机数抽。名字和成绩只存在这台设备的浏览器里。</p>
+  <p class="foot"><a href="https://sjjgroup.eth.limo/">看看 SJJ 网站</a></p></div></section>
+<div id="load"><b>掰手腕</b><i><s id="ldB"></s></i></div>
+<div class="msg net"><b>掰手腕</b><p>网络不太顺，还没有载入完。</p><a href="">再试一次</a></div>
+<div class="msg nogl"><b>掰手腕</b><p>这个浏览器开不了 3D 画面。请换成新版的 Chrome、Safari 或 Edge 再打开。</p><a href="../">去玩撕卡</a></div>
+<noscript><div class="msg on"><b>掰手腕</b><p>这个小游戏需要打开 JavaScript 才能玩。</p></div></noscript>
+<script src="./sw.js?v=9f5f22f5" defer></script>
+</body>
+</html>

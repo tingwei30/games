@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>琉璃桥 · SJJ</title>
+<meta name="description" content="免费的多人小游戏：云海上一座琉璃桥，每一格左右两块，一块厚一块薄。踩到薄的整块炸碎，换下一个人从头走。走过的路要自己记，谁先走到对岸？一台手机，一到八个人玩，不收钱。">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="../favicon-v2.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="../app-180-v2.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="琉璃桥 · SJJ">
+<meta property="og:description" content="左，还是右？踩对了脚下亮起来，踩错了整块炸碎。谁先走到对岸？">
+<meta property="og:url" content="https://tingwei30.github.io/games/liuliqiao/">
+<meta property="og:image" content="https://tingwei30.github.io/games/liuliqiao/cover.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="860">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="./man-v2a.bin" as="fetch">
+<link rel="preload" href="./set-v2a.bin" as="fetch">
+<link rel="stylesheet" href="./lq.css?v=8745d2c5">
+</head>
+<body data-m="boot">
+<canvas id="gl" role="img" aria-label="夜里的云海上，一座琉璃桥通到对岸的宫门"></canvas>
+<div id="ins" aria-hidden="true"></div>
+<header class="top"><b class="brand">琉璃桥</b><a class="tb" href="../">撕卡</a><button class="tb" id="bRule" type="button">规则</button>
+  <button class="tb snd" id="bSnd" type="button" aria-pressed="true" aria-label="声音：开"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="w" d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<h1 class="ttl" id="ttl"><img src="./ttl.webp" width="976" height="269" alt="琉璃桥"></h1>
+<div id="hud"><b id="hdN"></b><span id="hdT"></span><i id="hdD" aria-hidden="true"></i></div>
+<p id="wen" aria-hidden="true"><img data-src="./wen.webp" alt=""></p>
+<p id="hint" role="status"></p>
+<div id="pads"><button id="pL" type="button"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M14.5 5l-7 7 7 7"/></svg><b>左</b></button><button id="pR" type="button"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M9.5 5l7 7-7 7"/></svg><b>右</b></button></div>
+<section id="stp" role="status"><img alt=""><p><b id="spN"></b><span id="spT"></span></p></section>
+<main id="panel" class="panel"></main>
+<p id="toast" class="toast" role="status"></p>
+<section id="sheet" class="sheet" hidden aria-label="规则"><div class="shh"><h2>规则</h2><button id="shX" type="button">关闭</button></div><div class="shb">
+  <p class="lead">免费玩，不收钱。只是好玩，请不要拿来赌钱。</p>
+  <h3>怎么玩</h3>
+  <p>桥上每一格有左右两块琉璃，一块厚、一块薄，外表看不出来。点画面的左半边或右半边，就跳到前面那一格的左边或右边。</p>
+  <p>踩到厚的，脚下亮起来，可以再往前。踩到薄的，整块炸碎，掉下去，把手机交给下一个人，从岸边重新走。</p>
+  <p>破掉的洞会一直留着。踩对过的那几块不会亮着，大家要自己记。旁边的人可以喊，喊的对不对，你自己决定。</p>
+  <p>站着不动太久会起风，九秒就把人吹下去。</p>
+  <h3>谁赢</h3><p>先走到对岸的赢。掉最多次的叫「铺路石」，一样多就看谁走得近，还是一样就看谁最后掉。没有上过桥的人不算输。</p>
+  <h3>几个人</h3><p>一到八个人。两个人七格，每多一个人多一格，最多十二格。一个人玩是十格，看掉几次才到岸，越少越好。</p>
+  <h3>公平吗</h3><p>每一格哪一块是薄的，一开局就用浏览器的安全随机数抽好，左右机会一样，中途不会换。第一次有人踩的那一块，厚的薄的声音和样子完全一样，等它自己揭晓。</p>
+  <p>电脑上：按左右方向键跳，按空格键就是按金色按钮。</p>
+  <p>名字和纪录只存在这台设备的浏览器里。</p>
+  <p class="foot"><a href="https://sjjgroup.eth.limo/">看看 SJJ 网站</a></p></div></section>
+<div id="load"><b>琉璃桥</b><i><s id="ldB"></s></i></div>
+<div class="msg net"><b>琉璃桥</b><p>网络不太顺，还没有载入完。</p><a href="">再试一次</a></div>
+<div class="msg nogl"><b>琉璃桥</b><p>这个浏览器开不了 3D 画面。请换成新版的 Chrome、Safari 或 Edge 再打开。</p><a href="../">去玩撕卡</a></div>
+<noscript><div class="msg on"><b>琉璃桥</b><p>这个小游戏需要打开 JavaScript 才能玩。</p></div></noscript>
+<script src="./lq.js?v=58a77594" defer></script>
+</body>
+</html>

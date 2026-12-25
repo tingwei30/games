@@ -1,0 +1,1 @@
+{"name": "撕卡 · 众神降临", "short_name": "撕卡", "start_url": "./", "scope": "./", "display": "browser", "background_color": "#070605", "theme_color": "#070605", "icons": [{"src": "./app-192-v2.png", "sizes": "192x192", "type": "image/png"}, {"src": "./app-512-v2.png", "sizes": "512x512", "type": "image/png"}]}

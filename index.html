@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>撕卡 · 众神降临 · SJJ</title>
+<meta name="description" content="免费的撕卡包小游戏：亲手撕开铝箔卡包，五张卡一张张搓开。山海、西游、封神、希腊、北欧，四十张神话卡等你集齐。不收钱，卡和点数都不能换钱或奖品。">
+<meta name="theme-color" content="#070605">
+<link rel="icon" href="./favicon-v2.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="./app-180-v2.png">
+<link rel="manifest" href="./manifest-v2.json">
+<meta name="apple-mobile-web-app-title" content="撕卡">
+<meta property="og:type" content="website">
+<meta property="og:title" content="撕卡 · 众神降临 · SJJ">
+<meta property="og:description" content="亲手撕开卡包，五张卡一张张搓开。免费玩，不收钱。">
+<meta property="og:url" content="https://tingwei30.github.io/games/">
+<meta property="og:image" content="https://tingwei30.github.io/games/cover-v2.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="860">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="./game.css">
+</head>
+<body data-m="boot">
+<canvas id="gl" role="img" aria-label="撕卡的舞台：按住卡包横着撕开，再把卡一张张搓开"></canvas>
+<div id="probe"></div>
+
+<header class="top">
+  <p class="brand">撕卡<small>众神降临</small></p>
+  <p class="pts" aria-label="点数"><i class="coin"></i><b id="pts">0</b></p>
+  <p class="who" id="who"><b id="dWho"></b><span id="dAim" aria-live="polite"></span></p>
+  <p class="sum" aria-label="这一包的点数"><b id="dSum">0</b><span>点</span></p>
+  <button class="tb nav" id="bBook" type="button">图鉴<span class="n"> <span id="nOwn">0</span>/40</span></button>
+  <button class="tb nav" id="bOdds" type="button">概率</button>
+  <button class="tb snd" id="bSnd" type="button" aria-pressed="true" aria-label="声音：开">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="w" d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+  </button>
+</header>
+
+<p id="hint" class="hint" aria-live="polite"></p>
+<div class="pity"><p id="pity"><span id="pityT"></span><i id="pips" class="pips" aria-hidden="true"></i></p>
+  <a class="tb" id="bLun" href="./more/">更多游戏</a><button class="tb" id="bDuel" type="button">多人对战</button><button class="tb" id="bScore" type="button">比分</button></div>
+<nav id="chips" class="chips" aria-label="选系列">
+  <button type="button" data-s="sh">山海</button><button type="button" data-s="xy">西游</button><button type="button" data-s="fs">封神</button><button type="button" data-s="gr">希腊</button><button type="button" data-s="no">北欧</button>
+</nav>
+<button id="bSkip" class="skip" type="button">跳过</button>
+
+<section class="res" aria-live="polite">
+  <p class="rl"><b id="rName"></b><span id="gain"></span></p>
+  <button id="bAgain" class="pri" type="button">再来一包</button>
+  <div class="acts"><button id="bShare" type="button">晒这张</button><button id="bBook2" type="button">看图鉴</button><button id="bScore2" type="button">比分</button></div>
+</section>
+<section class="insp">
+  <button id="bBack" class="pri" type="button">放回去</button>
+  <button id="bShare2" type="button">晒这张</button>
+</section>
+<section class="duel" aria-label="多人对战">
+  <p class="dt">几个人玩</p>
+  <div class="dn" id="dn" role="group" aria-label="几个人玩"></div>
+  <p class="dr"><span>一台手机轮流传，每人撕一包。</span><span>五张卡的点数加起来，最高的赢。</span></p>
+  <button id="dGo" class="pri" type="button">开始</button>
+  <div class="acts"><button id="dNm" type="button">填名字</button><button id="dX" type="button">返回</button></div>
+</section>
+<section class="fin" aria-live="polite">
+  <p class="fw"><b id="fWin"></b><span id="fWins"></span></p>
+  <p class="fz"><i class="lowt">最后一名</i><b id="fLast"></b><span id="fHow"></span></p>
+  <button id="fAgain" class="pri" type="button">再来一局</button>
+  <div class="acts"><button id="fShare" type="button">晒排名</button><button id="fEnd" type="button">结束对战</button></div>
+</section>
+<p id="turn" class="turn" aria-hidden="true"></p>
+<div id="tags"></div><div id="pops"></div><p id="toast" class="toast" role="status"></p>
+
+<section id="sheet" class="sheet" hidden>
+  <div class="shh"><h2 id="shT">图鉴</h2><button id="shX" type="button" aria-label="关闭">关闭</button></div>
+  <div class="shb" id="shB">
+    <div id="book"></div>
+    <div id="score" hidden></div>
+    <div id="odds" hidden>
+      <p class="lead">免费玩，不收钱。抽到的卡、点数和碎片都只是游戏里的记录：不能充值，不能提现，也不能换钱或任何奖品。</p>
+      <h3>每一包 5 张</h3>
+      <p>这一包里有什么，在卡包出现的那一刻就定了。怎么撕、撕多快、先搓哪张，都不会改变结果；撕到一半重开网页，也还是同一包。</p>
+      <table>
+        <thead><tr><th>位置</th><th>普通</th><th>稀有</th><th>史诗</th><th>传说</th><th>神话</th></tr></thead>
+        <tbody>
+          <tr><th>第 1 到 3 张</th><td>78%</td><td>22%</td><td>0</td><td>0</td><td>0</td></tr>
+          <tr><th>第 4 张</th><td>0</td><td>70%</td><td>24%</td><td>5%</td><td>1%</td></tr>
+          <tr><th>第 5 张</th><td>0</td><td>0</td><td>62%</td><td>28%</td><td>10%</td></tr>
+        </tbody>
+      </table>
+      <h3>神包</h3>
+      <p>每包有 1.5% 的机会是神包，五张全是史诗以上。前 4 张：史诗 75%、传说 22%、神话 3%；第 5 张：传说 70%、神话 30%。第一包不会是神包。</p>
+      <h3>保底</h3>
+      <ul><li>第一包，一定有一张传说以上</li><li>前 3 包内，一定出一张神话</li><li>之后每 10 包内，一定出一张神话，还差几包会写在卡包下面</li></ul>
+      <h3>撕口的光，不骗人</h3>
+      <ul><li>金光：这一包一定有传说以上</li><li>彩虹光：这一包一定有神话</li><li>白光：不透露，照样可能有大奖</li></ul>
+      <h3>碎片</h3>
+      <ul><li>抽到已经有的卡，多得一份碎片：普通 1、稀有 3、史诗 10、传说 40、神话 150</li><li>碎片够了，可以在图鉴里点一张还没有的卡，把它合成出来：普通 10、稀有 30、史诗 100、传说 400、神话 1,500</li></ul>
+      <h3>多人对战</h3>
+      <ul><li>一台手机轮流传，2 到 8 个人，每人撕一包，五张卡的点数加起来，最高的赢</li><li>每个人的机会都一样：照上面同一张概率表开，也一样有机会开到神包，但没有第一包的保证和保底</li><li>第一名或最后一名同分，同分的人加赛一包，比加赛那一包的点数，直到分出来</li><li>对战里开到的卡和点数只算那一局，不进图鉴，也不影响你自己的保底</li><li>只比手气，请不要拿来赌钱</li></ul>
+      <h3>其他</h3>
+      <ul><li>你选的系列，出现的机会是其他系列的 3 倍</li><li>每张卡有 3% 的机会是「异彩」版，只是颜色不同</li><li>同一包里不会有两张一样的卡</li><li>点数：普通 8、稀有 88、史诗 888、传说 8,888、神话 88,888</li><li>收集记录只存在这台设备的浏览器里，清掉浏览器资料就没有了</li></ul>
+      <p class="foot"><a href="https://sjjgroup.eth.limo/">看看 SJJ 网站</a></p>
+    </div>
+  </div>
+  <div id="craft" class="craft" hidden><p id="crT"></p><div class="cra"><button id="crNo" type="button">先不要</button><button id="crGo" class="pri" type="button">合成</button></div></div>
+</section>
+
+<div id="load"><b>撕卡</b><span>众神降临</span><i><em id="bar"></em></i></div>
+<div class="msg nogl"><b>撕卡</b><p>这个浏览器开不了 3D 画面。请换成新版的 Chrome、Safari 或 Edge 再打开。</p><a href="https://sjjgroup.eth.limo/">看看 SJJ 网站</a></div>
+<div class="msg err"><b>撕卡</b><p>图片没载下来，可能是网络不太稳。</p><button id="bRetry" class="pri" type="button">再试一次</button></div>
+<noscript><div class="msg on"><b>撕卡</b><p>这个小游戏需要打开 JavaScript 才能玩。</p></div></noscript>
+<script src="./game.js" defer></script>
+</body>
+</html>

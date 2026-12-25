@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>抽金砖 · SJJ</title>
+<meta name="description" content="免费的多人小游戏：三十六块金砖叠成一座塔，轮流抽一块，放到塔顶。塔倒在谁手上，谁输。一台手机就能玩，不收钱。">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="../favicon-v2.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="../app-180-v2.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="抽金砖 · SJJ">
+<meta property="og:description" content="敲一敲，听声音，找到松的那一块，慢慢抽出来。塔倒在谁手上，谁输。">
+<meta property="og:url" content="https://tingwei30.github.io/games/jinzhuan/">
+<meta property="og:image" content="https://tingwei30.github.io/games/jinzhuan/cover.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="860">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="./zhuan-v1.webp" as="image">
+<link rel="stylesheet" href="./jz.css?v=d82afb30">
+</head>
+<body data-m="boot">
+<canvas id="gl" role="img" aria-label="黑色大理石桌上，一座用金砖叠成的高塔"></canvas>
+<div id="ins" aria-hidden="true"></div>
+<header class="top"><b class="brand">抽金砖</b><button class="tb" id="bOut" type="button">返回</button><a class="tb" href="../">撕卡</a><button class="tb" id="bRule" type="button">规则</button>
+  <button class="tb snd" id="bSnd" type="button" aria-pressed="true" aria-label="声音：开"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="w" d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<h1 class="ttl" id="ttl"><img src="./ttl.webp" width="922" height="330" alt="抽金砖"></h1>
+<section id="hud" aria-live="polite"><p id="who"><span id="whL">轮到</span><b id="whN"></b></p>
+  <div id="st"><p><span>第</span><b id="stK">1</b><span>块</span></p><p><span>歪了</span><b id="stL">0.0</b><span>度</span></p><p><span>还有</span><b id="stT">20</b><span>秒</span></p></div></section>
+<b id="big" aria-hidden="true"></b>
+<p id="qk" role="status"><b id="qkT"></b></p>
+<img id="wen" data-src="./wen.webp" alt="">
+<i id="ar" aria-hidden="true"><svg viewBox="0 0 40 28" width="40" height="28"><path d="M5 5l9 9-9 9M18 5l9 9-9 9"/></svg></i><i id="ar2" aria-hidden="true"><svg viewBox="0 0 40 28" width="40" height="28"><path d="M5 5l9 9-9 9M18 5l9 9-9 9"/></svg></i>
+<nav id="tn"><button id="tL" type="button" aria-label="从左边绕过去看"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><p id="tip" role="status"></p><button id="tR" type="button" aria-label="从右边绕过去看"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button></nav>
+<section id="fate" role="status"><img id="ftI" data-src="./ta.webp" alt="塌了"><p><b id="ftN"></b><span id="ftT"></span></p></section>
+<section id="win" role="status"><img data-src="./win.webp" alt="手真稳"><p><b id="wnN"></b><span id="wnT"></span></p></section>
+<main id="panel" class="panel"></main>
+<p id="toast" class="toast" role="status"></p>
+<section id="sheet" class="sheet" hidden aria-label="规则"><div class="shh"><h2>规则</h2><button id="shX" type="button">关闭</button></div><div class="shb">
+  <p class="lead">免费玩，不收钱。只是好玩，请不要拿来赌钱。</p>
+  <h3>怎么玩</h3>
+  <p>三十六块金砖叠成一座塔，十二层，每层三块。一台手机轮流玩，每人从塔里抽一块，抽出来的砖会自己飞到塔顶。塔倒在谁手上，谁输。</p>
+  <h3>先敲，再抽</h3>
+  <p>每一块砖厚薄差一点点，所以有的松，有的紧。用手指按一下，听声音：清脆的是松的，闷的是被压紧的。松的那一块，按下去还会动一动。</p>
+  <p>按住一块往外拖，就会抽出来。紧的也可以抽，可是上面整座塔会跟着走。觉得不对就放手，换一块再试。</p>
+  <p>抽出一半以上再放手，它会自己走完。</p>
+  <p>滑旁边空的地方，或者按左右两个箭头，可以绕着塔看。</p>
+  <h3>哪几块不能抽</h3>
+  <p>最上面那一层不能抽。塔顶还没放满三块的时候，它下面那一层也不能抽。</p>
+  <h3>二十秒</h3>
+  <p>手指第一次碰到塔，时间才开始走。二十秒还没有抽出来，大鼓就会震桌子，每三秒一下，越来越大，直到你抽出来，或者塔倒了。</p>
+  <h3>什么时候算倒</h3>
+  <p>塔倒了，或者掉了别的砖下来，都算倒在你手上。砖放上塔顶以后塔才倒，也算你的。塔站稳了，才轮到下一个人。</p>
+  <h3>两种玩法</h3>
+  <p>「倒一次就结束」：弄塌的人输。「留到最后」：弄塌的人出局，塔重新叠，剩下最后一个人赢。</p>
+  <h3>一个人玩</h3>
+  <p>看你最多能抽几块。塔站稳了，那一块才算。</p>
+  <h3>公平吗</h3>
+  <p>每一座塔开始的时候，每块砖的厚薄和位置都用浏览器的安全随机数抽，没有人知道哪一块松。塔会不会倒，是照重量、摩擦和重心真的算出来的，不是安排好的。</p>
+  <p>「歪了几度」是塔顶离正中间真的歪了多少。</p>
+  <p>接到电话、换去别的画面，这一块就不算，回来从头再抽，没有人输。</p>
+  <p>名字和成绩只存在这台设备的浏览器里。</p>
+  <p class="foot"><a href="https://sjjgroup.eth.limo/">看看 SJJ 网站</a></p></div></section>
+<div id="load"><b>抽金砖</b><i><s id="ldB"></s></i></div>
+<div class="msg net"><b>抽金砖</b><p>网络不太顺，还没有载入完。</p><a href="">再试一次</a></div>
+<div class="msg nogl"><b>抽金砖</b><p>这个浏览器开不了 3D 画面。请换成新版的 Chrome、Safari 或 Edge 再打开。</p><a href="../">去玩撕卡</a></div>
+<noscript><div class="msg on"><b>抽金砖</b><p>这个小游戏需要打开 JavaScript 才能玩。</p></div></noscript>
+<script src="./jz.js?v=4dc4c45c" defer></script>
+</body>
+</html>

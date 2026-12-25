@@ -1,0 +1,21 @@
+/* 更多游戏：一页大图，点图就玩 */
+:root{color-scheme:dark;--gold:#e9c46a;--gold2:#ffe7ae;--ink:#f5efe2;--ink2:#b9ae98;--f:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;--fs:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC",SimSun,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;background:#050505}
+body{min-height:100vh;min-height:100dvh;background:#050505;color:var(--ink);font:400 1rem/1.6 var(--f);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;padding:calc(env(safe-area-inset-top) + 24px) max(16px,env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 32px) max(16px,env(safe-area-inset-left))}
+header,main,footer{max-width:1040px;margin:0 auto}
+h1{font:900 1.75rem/1.25 var(--fs);color:var(--gold2)}
+header p{margin-top:4px;color:var(--ink2);font-size:.9375rem}
+main{display:grid;gap:32px;margin-top:24px}
+.g{display:block;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.g img{display:block;width:100%;height:auto;aspect-ratio:1280/860;object-fit:cover;border-radius:12px;background:#0d0b08;box-shadow:0 0 0 1px rgba(233,196,106,.18);transition:box-shadow .15s}
+.g:active img{box-shadow:0 0 0 2px var(--gold)}
+.g:focus-visible{outline:none}.g:focus-visible img{box-shadow:0 0 0 3px var(--gold)}
+@media (hover:hover){.g:hover img{box-shadow:0 0 0 2px var(--gold)}}
+.t{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:12px}
+.t b{font:900 1.375rem/1.3 var(--fs);color:var(--gold2)}
+.t i{flex:none;font-style:normal;font-size:.875rem;color:var(--ink2);font-variant-numeric:tabular-nums}
+.d{display:block;margin-top:4px;color:var(--ink);font-size:1rem;text-wrap:pretty}
+footer{margin-top:40px;font-size:.9375rem}
+footer a{display:inline-block;padding:10px 0;color:var(--gold2);text-underline-offset:4px}
+@media (min-width:760px){main{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 32px}.g:first-child{grid-column:1/-1}.g:first-child img{aspect-ratio:21/9}}

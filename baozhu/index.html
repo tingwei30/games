@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>传爆竹 · SJJ</title>
+<meta name="description" content="免费的多人小游戏：一台手机围成一圈传。引线一直烧，做完一个小动作才能传走，炸在谁手上谁出局。不收钱。">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="../favicon-v2.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="../app-180-v2.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="传爆竹 · SJJ">
+<meta property="og:description" content="引线一直烧，做完动作才能传，炸在谁手上谁出局。">
+<meta property="og:url" content="https://tingwei30.github.io/games/baozhu/">
+<meta property="og:image" content="https://tingwei30.github.io/games/baozhu/cover.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="860">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="./lion-v2a.bin" as="fetch">
+<link rel="preload" href="./zi.webp" as="image">
+<link rel="stylesheet" href="./bz.css?v=6cee3754">
+</head>
+<body data-m="boot">
+<canvas id="gl" role="img" aria-label="黑金大门前面，一支金红色的大爆竹，引线正在烧"></canvas>
+<header class="top"><button class="tb" id="bOut" type="button">返回</button><b class="brand">传爆竹</b><a class="tb" href="../">撕卡</a><button class="tb" id="bRule" type="button">规则</button>
+  <button class="tb snd" id="bSnd" type="button" aria-pressed="true" aria-label="声音：开"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="w" d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<h1 id="ttl" class="ttl"><img src="./ttl.webp" alt="传爆竹" width="1031" height="368"></h1>
+<section id="hud" aria-live="polite"><p id="tag"></p><b id="who"></b><span id="actT"></span><div id="bar"><i></i></div></section>
+<b id="cnt" aria-hidden="true"></b>
+<div id="hint" aria-hidden="true"><i></i><svg viewBox="0 0 208 68"><path d="M4 34 L42 6 L42 24 L166 24 L166 6 L204 34 L166 62 L166 44 L42 44 L42 62 Z" fill="#f6dc98" stroke="#120a03" stroke-width="7" stroke-linejoin="round" paint-order="stroke"/></svg></div>
+<div id="arw" aria-hidden="true"><svg width="0" height="0"><defs><linearGradient id="ag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffeeb8"/><stop offset=".5" stop-color="#f0c868"/><stop offset="1" stop-color="#b87a1e"/></linearGradient><g id="ap"><path d="M80 22 L132 82 L102 82 L102 138 L58 138 L58 82 L28 82 Z" fill="url(#ag)" stroke="#120a03" stroke-width="9" stroke-linejoin="round" paint-order="stroke"/><path d="M80 34 L116 76" fill="none" stroke="#fff6da" stroke-width="3.5" stroke-linecap="round"/></g></defs></svg></div>
+<svg id="ring" viewBox="0 0 172 172" aria-hidden="true"><circle cx="86" cy="86" r="74"/><circle class="p" id="ringP" cx="86" cy="86" r="74" pathLength="100" stroke-dasharray="0 200"/></svg>
+<section id="give"><img data-src="./chuan.webp" alt="传" width="386" height="404"><p><b id="giveN"></b><span id="giveT"></span></p></section>
+<button id="pad" type="button"><span id="padT"></span></button>
+<p id="nx"></p>
+<section id="win" role="status"><img data-src="./ying.webp" alt="赢" width="412" height="443"><p><b id="winN"></b><span>只有你没有炸</span></p></section>
+<section id="boom" role="status"><img data-src="./zha.webp" alt="炸" width="486" height="515"><p><b id="bmN"></b><span id="bmT"></span></p></section>
+<main id="panel" class="panel"></main>
+<p id="toast" class="toast" role="status"></p>
+<section id="sheet" class="sheet" hidden aria-label="规则"><div class="shh"><h2>规则</h2><button id="shX" type="button">关闭</button></div><div class="shb">
+  <p class="lead">免费玩，不收钱。只是好玩，请不要拿来赌钱。</p>
+  <h3>怎么玩</h3>
+  <p>一台手机，大家围成一圈，照座位的次序传。第一个人点火，引线就开始烧。</p>
+  <p>轮到你，照画面做完一个小动作，爆竹就飞出去，马上把手机递给下一个人。手机好好递，别真的丢。</p>
+  <p>下一个人按一下圆圈，爆竹落下来，就算接住了。两秒还没接，引线照样烧。</p>
+  <p>炸在谁手上，谁就出局。剩下最后一个人就赢了。</p>
+  <h3>什么时候会炸</h3><p>看得见的引线还没烧完，一定不会炸。火花钻进爆竹里面以后，随时会炸。</p>
+  <h3>几个人</h3>
+  <p>三到十个人：一轮炸掉一个。两个人：一局一局玩，记谁赢了几局。</p>
+  <p>一个人：练手。每做完一个动作，引线会长回来一点，看你撑得了几个。</p>
+  <h3>公平吗</h3><p>什么时候炸，点火之前就抽好了，之后不会改。每一轮从谁开始、每个人做哪个动作，也都是抽的，用的是浏览器的安全随机数。</p>
+  <p>鼓声、心跳和裂纹只看引线烧了多久，听不出也看不出还剩多久。重新打开网页也躲不掉，会接着烧。</p>
+  <p>名字和成绩只存在这台设备的浏览器里。</p>
+  <p class="foot"><a href="https://sjjgroup.eth.limo/">看看 SJJ 网站</a></p></div></section>
+<div id="load"><b>传爆竹</b><i><s id="ldB"></s></i></div>
+<div class="msg net"><b>传爆竹</b><p>网络不太顺，还没有载入完。</p><a href="">再试一次</a></div>
+<div class="msg nogl"><b>传爆竹</b><p>这个浏览器开不了 3D 画面。请换成新版的 Chrome、Safari 或 Edge 再打开。</p><a href="../">去玩撕卡</a></div>
+<noscript><div class="msg on"><b>传爆竹</b><p>这个小游戏需要打开 JavaScript 才能玩。</p></div></noscript>
+<script src="./bz.js?v=4b001f34" defer></script>
+</body>
+</html>

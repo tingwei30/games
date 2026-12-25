@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>狮吼功 · SJJ</title>
+<meta name="description" content="免费的多人小游戏：对着手机吼三秒，金狮替你吼回来，震碎满殿的琉璃灯。最大声的是狮王，最小声的只听到一声喵。一台手机，一到八个人玩，不收钱。">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="../favicon-v2.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="../app-180-v2.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="狮吼功 · SJJ">
+<meta property="og:description" content="对着手机吼三秒，金狮替你吼回来，震碎满殿的琉璃灯。最小声的那个，喵。">
+<meta property="og:url" content="https://tingwei30.github.io/games/shihou/">
+<meta property="og:image" content="https://tingwei30.github.io/games/shihou/cover.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="860">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="./lion-v2a.bin" as="fetch">
+<link rel="preload" href="./cat-v2a.bin" as="fetch">
+<link rel="stylesheet" href="./sh.css?v=0f2ab013">
+</head>
+<body data-m="boot">
+<canvas id="gl" role="img" aria-label="黑色大理石的金殿里，一头金狮子坐在座子上，两边挂满琉璃灯"></canvas>
+<div id="ins" aria-hidden="true"></div>
+<header class="top"><b class="brand">狮吼功</b><button class="tb" id="bOut" type="button">返回</button><a class="tb" href="../">撕卡</a><button class="tb" id="bRule" type="button">规则</button>
+  <button class="tb snd" id="bSnd" type="button" aria-pressed="true" aria-label="声音：开"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="w" d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<h1 class="ttl" id="ttl"><img src="./ttl.webp" width="921" height="331" alt="狮吼功"></h1>
+<p id="hd"><b id="hdN"></b></p>
+<p id="cnt" aria-hidden="true"></p><img id="go" data-src="./go.webp" alt=""><p id="say" role="status"></p>
+<div id="tbw" aria-hidden="true"><div id="tb"></div></div>
+<section id="num" role="status"><img id="tier" alt=""><p><strong id="nmV">0</strong><span>功力</span></p></section>
+<p id="mew" aria-hidden="true">喵～</p>
+<section id="fate" role="status"><img data-src="./los.webp" alt="小猫"><p><b id="loN"></b><span id="loT"></span></p></section>
+<section id="win" role="status"><img data-src="./win.webp" alt="狮王"><p><b id="wnN"></b><span id="wnT"></span></p></section>
+<main id="panel" class="panel"></main>
+<p id="toast" class="toast" role="status"></p>
+<section id="sheet" class="sheet" hidden aria-label="规则"><div class="shh"><h2>规则</h2><button id="shX" type="button">关闭</button></div><div class="shb">
+  <p class="lead">免费玩，不收钱。只是好玩，请不要拿来赌钱。</p>
+  <h3>怎么玩</h3>
+  <p>一台手机传着玩。轮到你，把手机拿到嘴巴前面，一个手掌远，按「我准备好了」。金狮吸一口气，数三、二、一，你就吼，吼满三秒。</p>
+  <p>停半拍，金狮把你的力气吼出来，两边的琉璃灯一盏一盏震碎。每四十点功力碎一盏，一共二十四盏。</p>
+  <p>全部人吼完，功力最高的是狮王，最低的是小猫。</p>
+  <h3>功力怎么算</h3>
+  <p>看你有多大声、撑了多久。三秒都很大声，分数才会高。最高 999。</p>
+  <p>拍手机、对着麦克风吹气，分数不会高。大家用同一支手机、拿一样远，才公平。</p>
+  <p>同分的话，比最大声的那一下。</p>
+  <h3>分两队</h3>
+  <p>四个人以上可以分队：单号是金狮队，双号是玉狮队，比平均功力。</p>
+  <h3>大家一起吼</h3>
+  <p>打完以后，全部人凑过来一起吼五秒，看能不能把整座殿震塌。不算输赢。</p>
+  <h3>麦克风</h3>
+  <p>第一次玩，手机会问能不能用麦克风，按「允许」。只有吸气和吼的那几秒开着，吼完马上关。</p>
+  <p>声音只在这支手机里量大小，不录音，不存下来，也不会传出去。</p>
+  <h3>小心</h3>
+  <p>不要对着别人的耳朵吼。喉咙不舒服就休息。太晚了，记得邻居在睡觉。</p>
+  <p>名字和成绩只存在这台设备的浏览器里。</p>
+  <p class="foot"><a href="https://sjjgroup.eth.limo/">看看 SJJ 网站</a></p></div></section>
+<div id="load"><b>狮吼功</b><i><s id="ldB"></s></i></div>
+<div class="msg net"><b>狮吼功</b><p>网络不太顺，还没有载入完。</p><a href="">再试一次</a></div>
+<div class="msg nogl"><b>狮吼功</b><p>这个浏览器开不了 3D 画面。请换成新版的 Chrome、Safari 或 Edge 再打开。</p><a href="../">去玩撕卡</a></div>
+<noscript><div class="msg on"><b>狮吼功</b><p>这个小游戏需要打开 JavaScript 才能玩。</p></div></noscript>
+<script src="./sh.js?v=87c70bfa" defer></script>
+</body>
+</html>

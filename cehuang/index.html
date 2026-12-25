@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>测谎神兽 · SJJ</title>
+<meta name="description" content="免费的多人小游戏：手指按住神兽嘴里的珠子，大声回答朋友问你的题目。它觉得你说谎就一口咬下来，你吓到放手就算心虚。一台手机，一到十个人玩，不收钱。">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="../favicon-v2.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="../app-180-v2.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="测谎神兽 · SJJ">
+<meta property="og:description" content="手指放进它嘴里，回答一题。真话还是说谎，看它咬不咬。">
+<meta property="og:url" content="https://tingwei30.github.io/games/cehuang/">
+<meta property="og:image" content="https://tingwei30.github.io/games/cehuang/cover.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="860">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="./beast-v2a.bin" as="fetch">
+<link rel="stylesheet" href="./ch.css?v=759e061b">
+</head>
+<body data-m="boot">
+<canvas id="gl" role="img" aria-label="夜里的庙门口，一颗很大的青铜神兽头，嘴里含着一颗青玉珠子"></canvas>
+<div id="ins" aria-hidden="true"></div>
+<header class="top"><b class="brand">测谎神兽</b><a class="tb" href="../">撕卡</a><button class="tb" id="bRule" type="button">规则</button>
+  <button class="tb snd" id="bSnd" type="button" aria-pressed="true" aria-label="声音：开"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="w" d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<h1 class="ttl" id="ttl"><img src="./ttl.webp" width="1078" height="292" alt="测谎神兽"></h1>
+<div id="hud"><b id="hdN"></b><span id="hdT"></span></div>
+<section id="qb" role="status"><p class="qh"><b id="qbK"></b><strong id="qbP"></strong><span id="qbS"></span></p><p id="qbQ"></p><i aria-hidden="true"><s id="qbB"></s></i></section>
+<p id="hint" role="status"></p>
+<section id="stp" role="status"><img alt=""><p><b id="spN"></b><span id="spT"></span></p></section>
+<main id="panel" class="panel"></main>
+<p id="toast" class="toast" role="status"></p>
+<section id="sheet" class="sheet" hidden aria-label="规则"><div class="shh"><h2>规则</h2><button id="shX" type="button">关闭</button></div><div class="shb">
+  <p class="lead">免费玩，不收钱。只是好玩，请不要拿来赌钱。</p>
+  <h3>怎么玩</h3>
+  <p>轮到谁，手机给谁。先选小问题还是大问题，题目出来以后，用手指按住神兽嘴里的珠子不放，五秒内大声回答。答完它会想一想，然后不是「真话」，就是一口咬下来。</p>
+  <p>它放过你是「真话」，小问题加 1 分，大问题加 3 分。一口咬下来是「说谎」，没有分。结果出来以前自己放手，或者手指滑走，是「心虚」，扣 1 分。</p>
+  <p>不喜欢那一题，可以换两次；也可以按「大家自己问」，由在座的人现场问。</p>
+  <h3>谁赢</h3><p>最后分数最高的是「老实人」，最低的是「大话精」。分数一样，先看谁心虚少，再看谁被咬少，还是一样就抽。</p>
+  <h3>几个人</h3><p>一到十个人。两三个人每人三题，四到六个人每人两题，七个人以上每人一题。一个人玩，就看被咬以前能拿几分。</p>
+  <h3>准吗</h3><p>不准。咬不咬是用浏览器的安全随机数抽的，小问题十次咬三次，大问题十次咬五次，跟你说的是真是假没有关系。它吓人的动作也是抽的，看不出结果。只是好玩，不要用它来判断朋友。</p>
+  <p>它不会听你讲话，不用麦克风，也不会记下你的答案。</p>
+  <p>电脑上：按住空格键，放开就是放手。</p>
+  <p>名字和纪录只存在这台设备的浏览器里。</p>
+  <p class="foot"><a href="https://sjjgroup.eth.limo/">看看 SJJ 网站</a></p></div></section>
+<div id="load"><b>测谎神兽</b><i><s id="ldB"></s></i></div>
+<div class="msg net"><b>测谎神兽</b><p>网络不太顺，还没有载入完。</p><a href="">再试一次</a></div>
+<div class="msg nogl"><b>测谎神兽</b><p>这个浏览器开不了 3D 画面。请换成新版的 Chrome、Safari 或 Edge 再打开。</p><a href="../">去玩撕卡</a></div>
+<noscript><div class="msg on"><b>测谎神兽</b><p>这个小游戏需要打开 JavaScript 才能玩。</p></div></noscript>
+<script src="./ch.js?v=b024fd65" defer></script>
+</body>
+</html>

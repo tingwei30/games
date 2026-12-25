@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>天雷点名 · SJJ</title>
+<meta name="description" content="免费的多人小游戏：每个人放一根手指按在手机上，乌云转起来，静半秒，一道金雷劈中一个人。不收钱。">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="../favicon-v2.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="../app-180-v2.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="天雷点名 · SJJ">
+<meta property="og:description" content="每人放一根手指，静半秒，一道金雷劈中一个人。">
+<meta property="og:url" content="https://tingwei30.github.io/games/tianlei/">
+<meta property="og:image" content="https://tingwei30.github.io/games/tianlei/cover.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="860">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="./tl.css?v=c5f934ed">
+<link rel="preload" href="./zi.webp" as="image">
+</head>
+<body data-m="boot">
+<canvas id="gl" role="img" aria-label="从正上方往下看：一大片正在转的雷雨云，中间的风眼透着金光"></canvas>
+<header class="top"><button class="tb" id="bOut" type="button">返回</button><b class="brand">天雷点名</b><a class="tb" href="../">撕卡</a><button class="tb" id="bRule" type="button">规则</button>
+  <button class="tb snd" id="bSnd" type="button" aria-pressed="true" aria-label="声音：开"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="w" d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<h1 id="ttl" class="ttl"><img src="./ttl.webp" alt="天雷点名" width="1101" height="302"></h1>
+<div id="spots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<section id="cue" aria-live="polite"><b id="cueT"></b><span id="cueS"></span><i id="cueP"></i></section>
+<div id="eye" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><circle class="p" id="eyeP" cx="60" cy="60" r="52" pathLength="100" stroke-dasharray="0 200"/></svg><b id="eyeN"></b></div>
+<section id="hit" role="status"><img data-src="./ni.webp" alt="就是你" width="795" height="288"><p><b id="hitN"></b><span id="hitT"></span></p></section>
+<section id="card" aria-live="polite"><div><i id="cdK"></i><p id="cdT"></p><button id="cdB" type="button">换一张</button></div></section>
+<section id="win" role="status"><img data-src="./ying.webp" alt="天选之人" width="899" height="240"><p><b id="winN"></b><span>老天爷都罩着你</span></p></section>
+<div id="foot"></div>
+<main id="panel" class="panel"></main>
+<p id="toast" class="toast" role="status"></p>
+<section id="sheet" class="sheet" hidden aria-label="规则"><div class="shh"><h2>规则</h2><button id="shX" type="button">关闭</button></div><div class="shb">
+  <p class="lead">免费玩，不收钱。只是好玩，请不要拿来赌钱。</p>
+  <h3>怎么玩</h3>
+  <p>手机平放在桌上。每个人放一根手指，按住不要放。大家都不动，乌云就转起来。</p>
+  <p>全场会突然静下来，静半秒，一道金雷劈中一个人。</p>
+  <p>想跑也没有用：乌云转起来以后，谁先松手，雷就劈谁。</p>
+  <h3>两种玩法</h3>
+  <p><b>点一个人：</b>劈中一个就停，老天爷给他一句天意，老实说一件事，或者照着做一个小动作。不喜欢就换一张。</p>
+  <p><b>留到最后：</b>一道一道劈，劈到剩下一个，那个人赢。两道雷中间可以松手，把手指放回自己的鼓，就接着来。</p>
+  <h3>几个人</h3>
+  <p>iPhone 最多认五根手指，安卓和平板多数可以到十根。人更多，或者用电脑玩，就改成轮流点：每个人点一个地方，记住自己是几号，再按打雷。</p>
+  <p>有些平板会把四五根手指当成切换程序的手势，画面会跳走。到系统设置关掉多指手势，或者改成轮流点。</p>
+  <h3>公平吗</h3>
+  <p>劈谁，在乌云开始转的那一刻就抽好了，每个人的机会一样，用的是浏览器的安全随机数。电往哪里跳跟结果没有关系，看不出来。</p>
+  <p>劈到谁是抽出来的，跟亏不亏心没有关系。</p>
+  <p>劈过几道雷只记在这台设备的浏览器里。</p>
+  <p class="foot"><a href="https://sjjgroup.eth.limo/">看看 SJJ 网站</a></p></div></section>
+<div id="load"><b>天雷点名</b><i><s id="ldB"></s></i></div>
+<div class="msg net"><b>天雷点名</b><p>网络不太顺，还没有载入完。</p><a href="">再试一次</a></div>
+<div class="msg nogl"><b>天雷点名</b><p>这个浏览器开不了 3D 画面。请换成新版的 Chrome、Safari 或 Edge 再打开。</p><a href="../">去玩撕卡</a></div>
+<noscript><div class="msg on"><b>天雷点名</b><p>这个小游戏需要打开 JavaScript 才能玩。</p></div></noscript>
+<script src="./tl.js?v=fb19161a" defer></script>
+</body>
+</html>

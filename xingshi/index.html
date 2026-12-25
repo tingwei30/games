@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>醒狮采青 · SJJ</title>
+<meta name="description" content="免费的多人小游戏：高桩上的醒狮，按住，金圈往前跑，跑到桩上就放手，狮子就跳过去。一人跳一次，摔下来的输，最后采到青的赢。一台手机，一到八个人玩，不收钱。">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="../favicon-v2.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="../app-180-v2.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="醒狮采青 · SJJ">
+<meta property="og:description" content="按住，放手，跳！一人跳一次，摔下来的输，谁采到最后那棵青？">
+<meta property="og:url" content="https://tingwei30.github.io/games/xingshi/">
+<meta property="og:image" content="https://tingwei30.github.io/games/xingshi/cover.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="860">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="./lion-v2a.bin" as="fetch">
+<link rel="preload" href="./set-v2a.bin" as="fetch">
+<link rel="stylesheet" href="./xs.css?v=d45cddfc">
+</head>
+<body data-m="boot">
+<canvas id="gl" role="img" aria-label="夜里的高桩上，一只醒狮在跳，下面是一面大鼓"></canvas>
+<div id="ins" aria-hidden="true"></div>
+<header class="top"><b class="brand">醒狮采青</b><a class="tb" href="../">撕卡</a><button class="tb" id="bRule" type="button">规则</button>
+  <button class="tb snd" id="bSnd" type="button" aria-pressed="true" aria-label="声音：开"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="w" d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<h1 class="ttl" id="ttl"><img src="./ttl.webp" width="1200" height="269" alt="醒狮采青"></h1>
+<div id="hud"><b id="hdN"></b><span id="hdT"></span><i id="hdD" aria-hidden="true"></i></div>
+<p id="pop" aria-hidden="true"><img alt=""></p>
+<p id="hint" role="status"></p>
+<button id="bar" type="button"><i></i><b id="barT"></b></button>
+<section id="stp" role="status"><img alt=""><p><b id="spN"></b><span id="spT"></span></p></section>
+<main id="panel" class="panel"></main>
+<p id="toast" class="toast" role="status"></p>
+<section id="sheet" class="sheet" hidden aria-label="规则"><div class="shh"><h2>规则</h2><button id="shX" type="button">关闭</button></div><div class="shb">
+  <p class="lead">免费玩，不收钱。只是好玩，请不要拿来赌钱。</p>
+  <h3>怎么玩</h3>
+  <p>手机放在桌子中间，轮到谁，谁按。按住画面不放，一个金圈从狮子脚下往下一根桩跑过去；跑到桩上就放手，狮子就跳到金圈那里。跳过去了，换下一个人。</p>
+  <p>落在正中间是「正中」，下一个人要跳的那根桩会变小。没有踩到桩就会摔下去，摔的人输，这一局结束，下一局他先跳。</p>
+  <p>前面几跳，金圈一路看得到。后面金圈跑到一半就不见，要自己估。越到后面，桩越小、金圈越快。</p>
+  <h3>谁赢</h3><p>最后一根桩上吊着一棵青，跳到那里就采青，跳的那个人赢，那一局没有人输。</p>
+  <h3>几个人</h3><p>一到八个人，一局十到十六跳，每个人至少两次。一个人玩是十六跳，看跳到第几根，采到青再看几次正中。</p>
+  <h3>公平吗</h3><p>每一根桩多远、多大、金圈跑多快，一开局就用浏览器的安全随机数定好，中途不改；只有「正中」会让下一根变小，看得到它缩。放手的时候金圈在哪里，就跳到哪里。</p>
+  <p>电脑上：按住空格键，放开就跳。</p>
+  <p>名字和纪录只存在这台设备的浏览器里。</p>
+  <p class="foot"><a href="https://sjjgroup.eth.limo/">看看 SJJ 网站</a></p></div></section>
+<div id="load"><b>醒狮采青</b><i><s id="ldB"></s></i></div>
+<div class="msg net"><b>醒狮采青</b><p>网络不太顺，还没有载入完。</p><a href="">再试一次</a></div>
+<div class="msg nogl"><b>醒狮采青</b><p>这个浏览器开不了 3D 画面。请换成新版的 Chrome、Safari 或 Edge 再打开。</p><a href="../">去玩撕卡</a></div>
+<noscript><div class="msg on"><b>醒狮采青</b><p>这个小游戏需要打开 JavaScript 才能玩。</p></div></noscript>
+<script src="./xs.js?v=b4bb0d48" defer></script>
+</body>
+</html>

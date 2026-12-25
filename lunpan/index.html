@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>轮盘 · SJJ</title>
+<meta name="description" content="免费的 3D 轮盘小游戏：一台手机，大家一起玩。猜轮盘比分数、点名、自己写选项让轮盘决定。不收钱，分数不能换钱或奖品。">
+<meta name="theme-color" content="#070605">
+<link rel="icon" href="../favicon-v2.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="../app-180-v2.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="轮盘 · SJJ">
+<meta property="og:description" content="一台手机，大家一起玩的 3D 轮盘。免费，不收钱。">
+<meta property="og:url" content="https://tingwei30.github.io/games/lunpan/">
+<meta property="og:image" content="https://tingwei30.github.io/games/lunpan/cover.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="860">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="./lun.css">
+</head>
+<body data-m="boot">
+<canvas id="gl" role="img" aria-label="3D 轮盘"></canvas>
+<header class="top"><h1 class="brand">轮盘</h1><a class="tb" href="../">撕卡</a><button class="tb" id="bRule" type="button">规则</button>
+  <button class="tb snd" id="bSnd" type="button" aria-pressed="true" aria-label="声音：开"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="w" d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<div id="stat" class="stat"></div>
+<div id="plq" class="plq" role="status"><b id="plT"></b><span id="plS"></span></div>
+<main id="panel" class="panel"></main>
+<p id="toast" class="toast" role="status"></p>
+<section id="sheet" class="sheet" hidden aria-label="规则"><div class="shh"><h2>规则</h2><button id="shX" type="button">关闭</button></div><div class="shb">
+  <p class="lead">免费玩，不收钱。分数只是游戏里的记录：不能充值，不能提现，也不能换钱或任何奖品。请不要拿来赌钱。</p>
+  <h3>猜轮盘</h3>
+  <p>一台手机轮流传，1 到 8 个人。每一局每人先猜，再一起转。猜中加分，猜错不扣分，局数打完，分数最高的赢。</p>
+  <table><thead><tr><th>猜什么</th><th>得分</th><th>猜中的机会</th></tr></thead><tbody><tr><th>红黑、单双、大小</th><td>2</td><td>18/37，约 48.6%</td></tr><tr><th>十二个数</th><td>3</td><td>12/37，约 32.4%</td></tr><tr><th>一个数字</th><td>36</td><td>1/37，约 2.7%</td></tr></tbody></table>
+  <p>三种猜法平均下来得分一样多：想稳一点，还是想拼一把，看你自己。转到 0 的时候，只有猜 0 的人得分。</p>
+  <h3>点名</h3><p>2 到 12 个人，每个人在盘上的格数一样多。可以设成转到就出局，也可以再转一次，决定要做什么。</p>
+  <h3>自己写</h3><p>写 2 到 12 个选项，每个选项的格数一样多。</p>
+  <h3>公平吗</h3><p>按下「转」的那一刻，结果就由浏览器的安全随机数抽好了，每一格机会一样，没有人可以调。小球怎么滚、怎么弹，是照着这个结果算出来的真实碰撞。拨得快或慢，不会改变结果；转到一半重开网页，也还是同一个结果。</p>
+  <p>名字、选项和分数只存在这台设备的浏览器里。</p>
+  <p class="foot"><a href="https://sjjgroup.eth.limo/">看看 SJJ 网站</a></p></div></section>
+<div id="load"><b>轮盘</b></div>
+<div class="msg nogl"><b>轮盘</b><p>这个浏览器开不了 3D 画面。请换成新版的 Chrome、Safari 或 Edge 再打开。</p><a href="../">去玩撕卡</a></div>
+<noscript><div class="msg on"><b>轮盘</b><p>这个小游戏需要打开 JavaScript 才能玩。</p></div></noscript>
+<script src="./lun.js" defer></script>
+</body>
+</html>

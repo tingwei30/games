@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>五秒三样 · SJJ</title>
+<meta name="description" content="免费的多人小游戏：念一题，五秒内说出三样。每说一样按一下，一条金链锁住大金锤；锁不满三条，金锤就砸碎你的名牌。一台手机，一到十个人玩，不收钱。">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="../favicon-v2.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="../app-180-v2.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="五秒三样 · SJJ">
+<meta property="og:description" content="五秒内说出三样。说不满，大金锤砸碎你的名牌。">
+<meta property="og:url" content="https://tingwei30.github.io/games/wumiao/">
+<meta property="og:image" content="https://tingwei30.github.io/games/wumiao/cover.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="860">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="./hammer-v2a.bin" as="fetch">
+<link rel="preload" href="./forge-v2a.bin" as="fetch">
+<link rel="stylesheet" href="./wm.css?v=507e9fd2">
+</head>
+<body data-m="boot">
+<canvas id="gl" role="img" aria-label="夜里的炼炉前，一把很大的金锤吊在半空，下面石砧上立着一块翡翠名牌"></canvas>
+<div id="ins" aria-hidden="true"></div>
+<header class="top"><b class="brand">五秒三样</b><a class="tb" href="../">撕卡</a><button class="tb" id="bRule" type="button">规则</button>
+  <button class="tb snd" id="bSnd" type="button" aria-pressed="true" aria-label="声音：开"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="w" d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<h1 class="ttl" id="ttl"><img src="./ttl.webp" width="1083" height="290" alt="五秒三样"></h1>
+<div id="hud"><b id="hdN"></b><span id="hdT"></span></div>
+<section id="qb" role="status"><p class="qh"><b id="qbK">五秒内说出</b><span id="qbS"></span></p><p id="qbQ"></p><i aria-hidden="true"><s id="qbB"></s></i></section>
+<b id="num" aria-hidden="true"></b>
+<button id="tapB" type="button" aria-label="说一样，按一下"><span class="rg" aria-hidden="true"><i>一</i><i>二</i><i>三</i></span><b>说一样，按一下</b></button>
+<section id="stp" role="status"><img alt=""><p><b id="spN"></b><span id="spT"></span></p></section>
+<main id="panel" class="panel"></main>
+<p id="toast" class="toast" role="status"></p>
+<section id="sheet" class="sheet" hidden aria-label="规则"><div class="shh"><h2>规则</h2><button id="shX" type="button">关闭</button></div><div class="shb">
+  <p class="lead">免费玩，不收钱。只是好玩，请不要拿来赌钱。</p>
+  <h3>怎么玩</h3>
+  <p>刚答完的人拿手机，念题目给下一个人听，念完按「念完了，开始」。大金锤一格一格吊起来，答的人要在五秒内说出三样。</p>
+  <p>每听到一样，拿手机的人按一下，按画面哪里都可以。按一下就有一条金链飞出来锁住金锤。三条锁满，过关；五秒到了还没锁满，金锤扯断链子，砸碎你的名牌。</p>
+  <p>算不算数，拿手机的人说了算；大家觉得不对，可以起哄。不喜欢那一题，开始以前可以换两次。</p>
+  <h3>谁赢</h3><p>过关一次 1 分，最后一轮过关 2 分，砸了没有分。最后分数最高的是「快嘴王」，最低的是「舌头打结」。分数一样，比平均几秒说完；还是一样就抽。</p>
+  <h3>几个人</h3><p>一到十个人。两三个人每人四题，四到六个人每人三题，七个人以上每人两题。一个人玩，就看砸了以前能过几题。</p>
+  <h3>准吗</h3><p>每一题都是整整五秒，从金锤吊起来的那一声以后开始算。按得准不准，照手指碰到画面的那一刻算，手机慢了也不会少你时间。开始以后切出去，那一题重新来。</p>
+  <p>它不会听你讲话，不用麦克风，也不会记下你说了什么。</p>
+  <p>电脑上：按空格键，等于按一下画面。</p>
+  <p>名字和纪录只存在这台设备的浏览器里。</p>
+  <p class="foot"><a href="https://sjjgroup.eth.limo/">看看 SJJ 网站</a></p></div></section>
+<div id="load"><b>五秒三样</b><i><s id="ldB"></s></i></div>
+<div class="msg net"><b>五秒三样</b><p>网络不太顺，还没有载入完。</p><a href="">再试一次</a></div>
+<div class="msg nogl"><b>五秒三样</b><p>这个浏览器开不了 3D 画面。请换成新版的 Chrome、Safari 或 Edge 再打开。</p><a href="../">去玩撕卡</a></div>
+<noscript><div class="msg on"><b>五秒三样</b><p>这个小游戏需要打开 JavaScript 才能玩。</p></div></noscript>
+<script src="./wm.js?v=882edf1e" defer></script>
+</body>
+</html>
