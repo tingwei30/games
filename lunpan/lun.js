@@ -93,7 +93,7 @@ void main(){vec3 N=normalize(vN),V=normalize(uCam-vW);if(dot(N,V)<0.)N=-N;float 
  float fr=pow(1.-nv,5.);vec3 F=F0+(max(vec3(1.-ro),F0)-F0)*fr;
  float so=clamp(ao*1.15,0.,1.)*smoothstep(-.35,.25,Rf.y+(1.-ao)*-.25);so=mix(so,1.,m>3.5&&m<4.5?1.:0.);
  float a2=ro*ro*ro*ro+1e-4,nh=max(dot(N,H),0.),dn=nh*nh*(a2-1.)+1.;float D=min(a2/(PI_*dn*dn),60.);
- col+=F*fl*(env(Rf,ro*.55)*so+vec3(1.,.90,.76)*2.4*D*.25*nl*sh/(nv*.8+.2));
+ col+=F*fl*(env(Rf,ro*.55)*so+vec3(1.,.90,.76)*(m>4.5&&m<5.5?.42:2.4)*D*.25*nl*sh/(nv*.8+.2));
  // 中的那一格亮起来
  if(m>2.5&&m<3.5||m>6.5&&m<7.5){float a=atan(vL.x,vL.z)-uWin.x;a=mod(a+3.14159265,6.2831853)-3.14159265;float w=fwidth(r)*1.2/r;float k=smoothstep(uWin.y+w,uWin.y-w,abs(a))*step(.41,r);float rim=smoothstep(uWin.y-.012-w,uWin.y-.004,abs(a));em+=k*uWin.z*(alb*1.5+uWinC*(.012+.95*rim));col*=1.-uWin.w*(1.-k)*.55;}
  else if(m<4.5&&uWin.w>0.)col*=1.-uWin.w*.28;
@@ -340,7 +340,7 @@ const acts=(...b)=>{const d=el('div','acts');d.append(...b);return d};
 function scr(...k){const d=el('div','scr');d.append(...k);return d}
 let setup=null;
 const VIEW={
- home(p){p.append(head('选一种玩法'));for(const[k,t,s]of[['guess','猜轮盘','每人猜一个，转中就得分，分高的赢'],['who','点名','转到谁，就是谁'],['own','自己写','写下你们的选项，让轮盘决定']]){const b=btn(null,'mode',()=>{sfx.tap();setup=k;if(k==='own')setWheel(optWheel());if(k==='who')setWheel(whoWheel(Array.from({length:S.wn},(_,i)=>i)));if(k==='guess')setWheel(wheel37());SEATfix();setM('setup')});b.append(el('b',null,t),el('span',null,s));p.append(b)}},
+ home(p){const t=el('img','ttl2');t.src='./ttl.webp';t.alt='';t.width=654;t.height=345;p.append(t,head('选一种玩法'));for(const[k,t,s]of[['guess','猜轮盘','每人猜一个，转中就得分，分高的赢'],['who','点名','转到谁，就是谁'],['own','自己写','写下你们的选项，让轮盘决定']]){const b=btn(null,'mode',()=>{sfx.tap();setup=k;if(k==='own')setWheel(optWheel());if(k==='who')setWheel(whoWheel(Array.from({length:S.wn},(_,i)=>i)));if(k==='guess')setWheel(wheel37());SEATfix();setM('setup')});b.append(el('b',null,t),el('span',null,s));p.append(b)}},
  setup(p){const back=btn('返回','',()=>{sfx.tap();setM('home')});
   if(setup==='guess'){const nm=el('div','flds');const re=()=>{const f=fields(S.names,S.n,i=>CJK[i]+'号',8);nm.replaceChildren(...f.children)};re();
    p.append(head('猜轮盘','猜中得分，猜错不扣分。红黑、单双、大小 2 分，十二个数 3 分，猜中一个数字 36 分。'),scr(seg('几个人',[1,2,3,4,5,6,7,8],S.n,v=>{S.n=v;re()}),nm,seg('玩几局',[3,5,10],S.rounds,v=>S.rounds=v,v=>v+' 局'),seg('每局猜几个',[1,2,3],S.picks,v=>S.picks=v,v=>v+' 个'),tog('最后一局分数加倍','',S.dbl,v=>S.dbl=v),tog('转快一点','每次大约 8 秒',S.fast,v=>S.fast=v),lose()),btn('开始','pri',()=>{sfx.pick(3);newGuess()}),acts(back))}
@@ -373,7 +373,7 @@ function render(){const m=B.dataset.m,p=P(),v=VIEW[m];if(!v)return;const sc=p.qu
 let tT=0;function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>e.classList.remove('on'),1800)}
 // —— 镜头：量出面板以外的空位，把轮盘放在空位正中 ——
 const FR={x:0,y:0,w:1,h:1},C={yaw:.4,p:.75,d:3.4,x:0,y:0,z:0,sx:0,sy:0,ok:false};
-function measure(){const w=innerWidth,h=innerHeight,r=P().getBoundingClientRect(),top=B.dataset.m==='home'||B.dataset.m==='setup'?56:92;if(w>=640&&h<w){FR.x=0;FR.w=B.dataset.m==='spin'?w:r.left||w;FR.y=60;FR.h=h-80}else{const b=B.dataset.m==='spin'?h-70:Math.max(top+110,r.top);FR.x=0;FR.w=w;FR.y=top;FR.h=b-top}}
+function measure(){const w=innerWidth,h=innerHeight,r=P().getBoundingClientRect(),top=B.dataset.m==='home'?(h>=700?152:h>=600?122:56):B.dataset.m==='setup'?56:92;if(w>=640&&h<w){FR.x=0;FR.w=B.dataset.m==='spin'?w:r.left||w;FR.y=60;FR.h=h-80}else{const b=B.dataset.m==='spin'?h-70:Math.max(top+110,r.top);FR.x=0;FR.w=w;FR.y=top;FR.h=b-top}}
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
 function camera(dt){const m=B.dataset.m,w=innerWidth,h=innerHeight,as=w/h,tf=Math.tan(V.fov/2),fit=(p,z)=>{const dw=1.13/(tf*as*FR.w/w),dh=(1.12*Math.sin(p)+.16*Math.cos(p)+.03)/(tf*FR.h/h);return Math.max(dw,dh)/z+.55};
  let p=.78,z=1,yaw=C.yaw,x=0,y=-.02,zz=0,k=2.6,ky=2.2,d;if(!SP&&(m==='home'||m==='setup'||m==='pick'||m==='ready'))yaw+=calm.matches?0:.05*dt*8;if(m==='pick')p=.95;if(m==='setup')p=.88;if(m==='ready')p=.80;d=fit(p,z);

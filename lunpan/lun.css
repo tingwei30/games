@@ -67,3 +67,10 @@ body[data-m=res] .plq.t{opacity:0}
 @media (min-width:640px) and (max-width:1023px) and (orientation:landscape){.panel{width:376px;padding-left:16px;padding-right:16px}.plq{left:calc((100vw - 376px)/2)}}
 @media (max-height:499px) and (orientation:landscape){.panel,.panel[data-k=setup]{padding-top:60px;padding-bottom:10px;gap:5px}.panel[data-k=spin]{padding:0 0 10px}.mode{min-height:50px;gap:2px}.outs{gap:4px}.outs .bet{height:44px}.nums{grid-template-columns:repeat(10,1fr);gap:3px}.nums .bet{height:42px}.nums .bet b{font-size:15px}.nums .bet:first-child{grid-column:span 4}.panel[data-k=pick]>.pri{height:44px}.panel[data-k=pick]{padding-top:8px;top:52px}.pri{height:46px}.tabs{margin-top:-2px}.turnh b{font-size:18px;line-height:1.1}.plq{top:auto;bottom:16px}.list{max-height:none}.ph h2,.panel[data-k=res] .ph h2,.panel[data-k=rank] .ph h2{font-size:20px}}
 @media (prefers-reduced-motion:reduce){.panel.in{animation:none}.plq.on{transition:opacity .12s}}
+/* 首页的大金字：直着看在轮盘上面，横着看在右边那一栏 */
+.ttl{position:fixed;left:0;right:0;top:calc(var(--st) + 58px);z-index:2;display:none;justify-content:center;pointer-events:none}.ttl img{display:block;width:min(206px,52vw);height:auto}
+.panel>.ttl2{display:none;width:min(230px,70%);height:auto}
+@media (orientation:portrait),(max-width:639px){[data-m=home] .ttl{display:flex}[data-m=home] .brand{visibility:hidden}}
+@media (max-height:699px) and (orientation:portrait){.ttl{top:calc(var(--st) + 46px)}.ttl img{width:min(150px,44vw)}}
+@media (max-height:599px) and (orientation:portrait){[data-m=home] .ttl{display:none}[data-m=home] .brand{visibility:visible}}
+@media (min-width:640px) and (min-height:640px) and (orientation:landscape){.panel>.ttl2{display:block;margin-bottom:4px}[data-m=home] .brand{visibility:hidden}}

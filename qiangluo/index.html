@@ -12,18 +12,17 @@
 <meta property="og:title" content="抢铜锣 · SJJ">
 <meta property="og:description" content="锣上跳出「拍」，马上拍自己的角。「怕」「伯」「柏」都是骗你的。慢动作倒带，看谁最慢。">
 <meta property="og:url" content="https://tingwei30.github.io/games/qiangluo/">
-<meta property="og:image" content="https://tingwei30.github.io/games/qiangluo/cover.jpg">
+<meta property="og:image" content="https://tingwei30.github.io/games/qiangluo/cover-v2.jpg">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="860">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="./zi.webp" as="image">
-<link rel="stylesheet" href="./ql.css?v=6f32b281">
+<meta name="twitter:image" content="https://tingwei30.github.io/games/qiangluo/cover-v2.jpg">
+<link rel="preload" href="./gong-v1a.bin" as="fetch">
+<link rel="preload" href="./zi-v2.webp" as="image">
+<link rel="stylesheet" href="./ql.css?v=517ecb97">
 </head>
 <body data-m="boot">
 <canvas id="gl" role="img" aria-label="黑漆桌上一面大铜锣，四支锣槌，锣面上有一层金沙排成的花纹"></canvas>
-<svg class="defs" width="0" height="0" aria-hidden="true"><defs>
-  <symbol id="lo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5"/><circle class="a" cx="12" cy="12" r="7.6"/><circle class="b" cx="12" cy="12" r="3.6"/></symbol>
-  <symbol id="lob" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5"/><circle class="a" cx="12" cy="12" r="7.6"/><path class="cr" d="M13.5 1.5 9.8 8l4.6 3.4-4 4.2 2.6 7"/></symbol></defs></svg>
 <div id="ins" aria-hidden="true"></div>
 <div id="seats"></div>
 <div id="mid"><p id="miU"></p><div><button id="mOut" type="button" aria-label="返回"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><button id="mSnd" type="button" class="snd" aria-pressed="true" aria-label="声音：开"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="w" d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><button id="mRule" type="button" aria-label="规则">规则</button></div><p id="miD"></p></div>
@@ -34,7 +33,6 @@
 <section id="fate" role="status"><img id="ftI" data-src="./man.webp" alt=""><p><b id="ftN"></b><span id="ftT"></span></p></section>
 <section id="win" role="status"><img data-src="./kuai.webp" alt="手快有"><p><b id="wnN"></b><span id="wnT"></span></p></section>
 <main id="panel" class="panel"></main>
-<p id="toast" class="toast" role="status"></p>
 <section id="sheet" class="sheet" hidden aria-label="规则"><div class="shh"><h2>规则</h2><button id="shX" type="button">关闭</button></div><div class="shb">
   <p class="lead">免费玩，不收钱。只是好玩，请不要拿来赌钱。</p>
   <h3>怎么玩</h3>
@@ -65,6 +63,6 @@
 <div class="msg net"><b>抢铜锣</b><p>网络不太顺，还没有载入完。</p><a href="">再试一次</a></div>
 <div class="msg nogl"><b>抢铜锣</b><p>这个浏览器开不了 3D 画面。请换成新版的 Chrome、Safari 或 Edge 再打开。</p><a href="../">去玩撕卡</a></div>
 <noscript><div class="msg on"><b>抢铜锣</b><p>这个小游戏需要打开 JavaScript 才能玩。</p></div></noscript>
-<script src="./ql.js?v=540e73eb" defer></script>
+<script src="./ql.js?v=f3d3ffbf" defer></script>
 </body>
 </html>
