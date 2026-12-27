@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>金碗 · SJJ</title>
+<meta name="description" content="免费的多人小游戏：手机放平，就是一碗熔金。端稳，传给下一个人，每传一次多倒一勺，洒在谁手上谁输。一台手机，一到十个人玩，不收钱。">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="../favicon-v2.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="../app-180-v2.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="金碗 · SJJ">
+<meta property="og:description" content="手机放平，就是一碗熔金。端稳，传给下一个人，洒在谁手上谁输！">
+<meta property="og:url" content="https://tingwei30.github.io/games/jinwan/">
+<meta property="og:image" content="https://tingwei30.github.io/games/jinwan/cover.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="860">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="./jinwan-v1a.bin" as="fetch">
+<link rel="stylesheet" href="./jw.css?v=fc855a3d">
+</head>
+<body data-m="boot">
+<canvas id="gl" role="img" aria-label="一只双龙金碗，里面装满发光的熔金"></canvas>
+<div id="ins" aria-hidden="true"></div>
+<header class="top"><b class="brand">金碗</b><a class="tb" href="../">撕卡</a><button class="tb" id="bRule" type="button">规则</button>
+  <button class="tb snd" id="bSnd" type="button" aria-pressed="true" aria-label="声音：开"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="w" d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<h1 class="ttl" id="ttl"><img src="./ttl.webp" width="520" height="280" alt="金碗"></h1>
+<section id="hud"><p id="hT"></p><b id="hN"></b><span id="hA"></span><div id="hB"><i></i><em id="hS"></em></div></section>
+<button id="pad" type="button"><span id="padT"></span></button>
+<main id="panel" class="panel"></main>
+<p id="say" class="say" role="status"></p>
+<p id="toast" class="toast" role="status"></p>
+<section id="sheet" class="sheet" hidden aria-label="规则"><div class="shh"><h2>规则</h2><button id="shEnd" type="button" hidden>结束这一局</button><button id="shX" type="button">关闭</button></div><div class="shb">
+  <p class="lead">免费玩，不收钱。只是好玩，请不要拿来赌钱。</p>
+  <h3>怎么玩</h3>
+  <p>把手机放平，屏幕朝上，双手捧着，它就是一碗熔金。手一歪，金水就往那边流；晃得太急，它也会自己冲过头。</p>
+  <p>轮到你，先倒一勺，再端稳到时间走完，然后递给下一个人，照座位的次序传。下一个人拿稳了，按住下面的按钮，才算接过去。每传一次就多倒一勺，碗越来越满，能歪的角度越来越小，画面上写着几度。</p>
+  <p>大家都端过一次以后，端着的人还要一边做一件事，像「站起来，再坐下」。有没有真的做，大家一起盯着。</p>
+  <h3>谁输谁赢</h3>
+  <p>金水冲破碗边就洒了，洒在谁手上，谁输。递过去的时候，下一个人还没有按住接过来，洒了还是算你的。八秒没有接，就自动算下一个人的。</p>
+  <p>把碗传给他的那个人，端过最满的一碗，叫「最稳」，赢。</p>
+  <p>一个人也可以玩：一勺接一勺，看你端得住几勺。</p>
+  <h3>救得回来吗</h3>
+  <p>金水刚冲上碗唇，会鼓起来、滋滋冒火星，这时候时间会停，马上扶平还救得回来。</p>
+  <h3>小心</h3>
+  <p>手机好好递，别真的丢，不要端着走来走去。不可以放在桌上，也不可以靠着东西。</p>
+  <h3>公平吗</h3>
+  <p>洒不洒只看你的手，没有抽签。第几勺可以歪几度，每个人都一样。每一局谁先端、做哪一件事，都是用浏览器的安全随机数抽的。切出去、来电话，那一勺重新端，不算洒。</p>
+  <h3>手机没有反应</h3>
+  <p>苹果手机第一次会问可不可以用「动作与方向」，请按允许。按错了，把网页关掉再打开，就会再问一次。电脑没有感应，碗会自己晃，用手指或滑鼠拖着金子，把它拉回中间。</p>
+  <p>动作感应只在这台手机里算，不会传出去。名字和成绩只存在这台设备的浏览器里。</p>
+  <p class="foot"><a href="https://sjjgroup.eth.limo/">看看 SJJ 网站</a></p></div></section>
+<div id="load"><b>金碗</b><i><s id="ldB"></s></i></div>
+<div class="msg net"><b>金碗</b><p>网络不太顺，还没有载入完。</p><a href="">再试一次</a></div>
+<div class="msg nogl"><b>金碗</b><p>这个浏览器开不了 3D 画面。请换成新版的 Chrome、Safari 或 Edge 再打开。</p><a href="../">去玩撕卡</a></div>
+<noscript><div class="msg on"><b>金碗</b><p>这个小游戏需要打开 JavaScript 才能玩。</p></div></noscript>
+<script src="./jw.js?v=4af36cb5" defer></script>
+</body>
+</html>
