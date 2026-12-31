@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>鲤鱼跃龙门 · SJJ</title>
+<meta name="description" content="免费的多人小游戏：手机就是鱼竿，静静等，鱼一咬钩就往上一提。提早了、太慢了都跑掉，钓到最大条的赢，它会跃过龙门变成金龙。一台手机，一到十个人玩，不收钱。">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="../favicon-v2.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="../app-180-v2.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="鲤鱼跃龙门 · SJJ">
+<meta property="og:description" content="手机就是鱼竿。静静等，鱼一咬钩就往上一提，钓到最大条的赢！">
+<meta property="og:url" content="https://tingwei30.github.io/games/liyu/">
+<meta property="og:image" content="https://tingwei30.github.io/games/liyu/cover.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="860">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="./liyu-v1a.bin" as="fetch">
+<link rel="stylesheet" href="./ly.css?v=481007ec">
+</head>
+<body data-m="boot">
+<canvas id="gl" role="img" aria-label="夜里的水潭，瀑布上面一座金龙门，门里有一轮大月亮，水上浮着一支浮漂"></canvas>
+<div id="ins" aria-hidden="true"></div>
+<header class="top"><b class="brand">鲤鱼跃龙门</b><a class="tb" href="../">撕卡</a><button class="tb" id="bRule" type="button">规则</button>
+  <button class="tb snd" id="bSnd" type="button" aria-pressed="true" aria-label="声音：开"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="w" d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<h1 class="ttl" id="ttl"><img src="./ttl.webp" width="640" height="250" decoding="sync" alt="鲤鱼跃龙门"></h1>
+<section id="hud"><p id="hT"></p><b id="hN"></b><span id="hA"></span></section>
+<p id="tip"></p>
+<button id="pad" type="button"><span id="padT"></span></button>
+<button id="fgB" type="button" hidden></button>
+<main id="panel" class="panel"></main>
+<p id="say" class="say" role="status"></p>
+<p id="toast" class="toast" role="status"></p>
+<section id="sheet" class="sheet" hidden aria-label="规则"><div class="shh"><h2>规则</h2><button id="shEnd" type="button" hidden>结束这一局</button><button id="shX" type="button">关闭</button></div><div class="shb">
+  <p class="lead">免费玩，不收钱。只是好玩，请不要拿来赌钱。</p>
+  <h3>怎么玩</h3>
+  <p>手机就是鱼竿。轮到你，手机拿平，按住下面的按钮，鱼线就甩出去。浮漂落在水上以后，拿稳，静静等。</p>
+  <p>鱼会先来碰一碰，浮漂轻轻点一下，那是假的，不要动。等它整个沉下去、珠子的光也不见了，才是真的咬钩：马上往上一提。</p>
+  <p>轻轻一提就够，不用甩。手机抓紧，别打到旁边的人。</p>
+  <h3>谁输谁赢</h3>
+  <p>咬钩以后提得越快，鱼越重。提早了，鱼跑掉，拉上来的是草鞋或者螃蟹；慢过 0.95 秒，饵被吃光，鱼还会喷你一脸水。</p>
+  <p>每个人钓一竿，最重的赢，它会跃过龙门变成金龙。最后一名叫「垫底」。空手的人里面，提得越早，名次越后面。</p>
+  <p>一个人也可以玩：钓三竿，看最大的一条有多重。</p>
+  <h3>旁边的人</h3>
+  <p>可以乱喊「拉！」骗他，但是不可以碰他，也不可以碰手机。</p>
+  <h3>公平吗</h3>
+  <p>鱼多重只看你多快，没有抽签：0.20 秒以内是 88.8 斤，0.30 秒 61.3 斤，0.40 秒 42.3 斤，0.60 秒 20.2 斤，每个人都一样。鱼什么时候咬、中间假的几下，甩竿以前就用浏览器的安全随机数抽好，最少等 2.8 秒，最多 11 秒。真的和假的，开头那一下的画面、声音完全一样。</p>
+  <p>快不快，算的是你的手开始动的那一刻，不是手机反应过来的那一刻。切出去、来电话，那一竿重新来，不算。</p>
+  <h3>手机没有反应</h3>
+  <p>苹果手机第一次会问可不可以用「动作与方向」，请按允许。按错了，把网页关掉再打开，就会再问一次。电脑没有感应，就用手指或滑鼠：按住不放，一咬钩就放手。用手机也可以改成手指，轮到你的时候，下面有「改用手指」。</p>
+  <p>动作感应只在这台手机里算，不会传出去。名字和成绩只存在这台设备的浏览器里。</p>
+  <p class="foot"><a href="https://sjjgroup.eth.limo/">看看 SJJ 网站</a></p></div></section>
+<div id="load"><b>鲤鱼跃龙门</b><i><s id="ldB"></s></i></div>
+<div class="msg net"><b>鲤鱼跃龙门</b><p>网络不太顺，还没有载入完。</p><a href="">再试一次</a></div>
+<div class="msg nogl"><b>鲤鱼跃龙门</b><p>这个浏览器开不了 3D 画面。请换成新版的 Chrome、Safari 或 Edge 再打开。</p><a href="../">去玩撕卡</a></div>
+<noscript><div class="msg on"><b>鲤鱼跃龙门</b><p>这个小游戏需要打开 JavaScript 才能玩。</p></div></noscript>
+<script src="./ly.js?v=f8688431" defer></script>
+</body>
+</html>
