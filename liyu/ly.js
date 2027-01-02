@@ -842,16 +842,17 @@ const BMU=[];
 const ES={up:.22,suo:.50,nx:2.0,auto:4.4};
 function early(ms){const g=S.g,k=g.pl?g.pl.j:0;ms=Math.min(99999,Math.round(ms));putRes(g,[0,ms,0]);save();A.tk++;const ok=alive(),lg=spk();A.wt=0;A.pull=2;busy=true;setM('early');haptic([20,40,20]);sfx.hush();sfx.snap(1);fishAway(1);IT.k=k?'pxi':'xie';IT.on=true;A.it=1;A.ia=[1.1,0];A.iy=-.5;A.is=0;
 seq().tw(0,.14,q=>{A.bend=.42*EZ.out2(q)}).at(ES.up,ok(()=>{sfx.plop();splash(0,0,.45,.4);ripple(0,0,1.1);FL.on=false})).tw(ES.up,.62,q=>{A.iy=mix(-.5,1.30,EZ.back(q));A.is=q}).at(Math.max(0,ES.suo-lg),ok(()=>sfx.early(k))).at(ES.suo+.02,ok(()=>{ui.stamp0(0,ms,k);shk(.012)}))
-.at(ES.nx,ok(()=>{busy=false;A.nx=1;ui.next()})).at(ES.auto,ok(()=>{if(mode==='early')goNext()}))}
+.at(ES.nx,ok(()=>{busy=false;A.nx=1;ui.next()})).at(ES.auto,ok(()=>{if(mode==='early'&&!endNone())goNext()}))}
 const LS={up:.62,chew:1.05,spit:2.02,sink:3.05,nx:3.0,auto:5.6};
 function tooLate(){const g=S.g;putRes(g,[-1,WIN,0]);save();A.tk++;const ok=alive(),lg=spk();A.wt=0;A.pull=2;busy=true;setM('late');sfx.amb(.2);A.dn=0;A.dv=2.2;seq().tw(0,.35,k=>{A.bend=.42*(1-k)});fishAway(1);A.tier=1+fair(2);A.sz=.62;A.sp=0;ripple(0,0,.6);
 const K=KO[0];seq().at(.12,ok(()=>sfx.nib())).at(LS.up-.06,ok(()=>{sfx.gulp();K.on=true})).tw(LS.up,.55,k=>{A.sp=k;ripple1(k)}).at(LS.chew,ok(()=>sfx.chew())).at(Math.max(0,LS.spit-lg-.02),ok(()=>sfx.spit()))
 .at(LS.spit,ok(()=>{jet();haptic([60,20,120])})).at(LS.spit+.24,ok(()=>{lensWet(1.75);shk(.05);wave(.5,.5,.05,.7);ui.stamp0(-1);0})).tw(LS.sink,.7,k=>{A.sp=1-k}).at(LS.sink+.1,ok(()=>{sfx.plunge(.3)})).at(LS.sink+.66,ok(()=>{K.on=false;splash(0,1.0,.35,.4);ripple(0,1.0,1)}))
-.at(LS.nx,ok(()=>{busy=false;A.nx=1;ui.next()})).at(LS.auto,ok(()=>{if(mode==='late')goNext()}))}
+.at(LS.nx,ok(()=>{busy=false;A.nx=1;ui.next()})).at(LS.auto,ok(()=>{if(mode==='late'&&!endNone())goNext()}))}
 let rpK=0;function ripple1(k){if(k>rpK+.3||k<rpK){rpK=k;ripple(R(-.1,.1),1.0+R(-.1,.1),.7)}}
 function jet(){for(let i=0;i<150;i++){const t=i/150*.26,o=mouthAt(),e=V.eye,d=V3.nz(V3.sub(V3.add(e,[R(-.24,.24),R(-.20,.34),0]),o));emit({k:i%3?6:3,x:o[0],y:o[1],z:o[2],l:-t,vx:d[0]*R(9,13),vy:d[1]*13+R(.4,1.6),vz:d[2]*R(9,13),g:5,dr:.2,s:R(.010,.034),c:[.75,.76,.74],a:1,L:t+R(.26,.42),st:1.5,fi:.01,fo:.05,fl:-9})}}
 function bentPt(K,p){const[bx,by,A1,ph]=K.bd,hd=K.be[3],an=s=>[bx*s+A1*mix(hd,1,ss(.55,-1.25,s))*Math.sin(s*2.7+ph),by*s],dr=a=>{const c=Math.cos(a[1]);return[Math.sin(a[0])*c,Math.sin(a[1]),Math.cos(a[0])*c]},ds=p[2]/6;let P=[0,0,0];for(let i=0;i<6;i++)P=V3.add(P,dr(an((i+.5)*ds)),ds);const a=an(p[2]),f=dr(a),r=[Math.cos(a[0]),0,-Math.sin(a[0])],u=V3.x(f,r);return M4.pt(K.M,V3.add(V3.add(P,r,p[0]),u,p[1]))}
 const mouthAt=()=>bentPt(KO[0],[0,-.03,1.04]);
+const endNone=()=>{const g=S.g;return g.i+1>=turns(g)&&!bestOf(g)};
 function goNext(cold){const g=S.g;if(!cold&&(busy||!A.nx))return;A.nx=0;if(g.i+1<turns(g)){g.i++;g.ph='ready';save();sfx.swish();cutTo(()=>{ui.hide();toReady()});return}
 const b=bestOf(g);if(b&&g.n>1){const top=rankOf(g).filter(x=>x.r[0]===1&&x.r[2]===b.r[2]);for(const x of top)g.sc[x.p]++}g.ph='final';save();sfx.swish();cutTo(()=>{ui.hide();b?toFinal(b):toOver(1)})}
 
