@@ -269,17 +269,27 @@ const sfx={
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;if(t==='button')e.type='button';return e};
 const KEY='lunpan1',CJK=['一','二','三','四','五','六','七','八','九','十','十一','十二'];
 const TASK=['唱一首歌','讲个笑话','学动物叫','夸左边的人','做十个深蹲','自拍一张','这次放过你','你指定一个人'];
-const S={n:3,rounds:5,picks:1,dbl:true,loser:'',wn:4,out:false,again:false,fast:false,names:[],opts:TASK.slice(),hist:[],best:0,snd:1,g:null};
+const S={n:3,rounds:5,picks:3,dbl:true,loser:'',wn:4,out:false,again:false,fast:false,names:[],opts:TASK.slice(),hist:[],best:0,snd:1,g:null};
 const int=(v,a,b,d)=>Number.isInteger(v)&&v>=a&&v<=b?v:d,str=(v,n)=>typeof v==='string'?[...v].slice(0,n).join(''):'';
-(function load(){let o;try{o=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return}if(!o||typeof o!=='object')return;S.n=int(o.n,1,8,3);S.rounds=[3,5,10].includes(o.rounds)?o.rounds:5;S.picks=int(o.picks,1,3,1);S.wn=int(o.wn,2,12,4);S.snd=o.snd===0?0:1;S.best=int(o.best,0,99999,0);for(const k of['dbl','out','again','fast'])if(typeof o[k]==='boolean')S[k]=o[k];S.loser=str(o.loser,20);if(Array.isArray(o.names))S.names=o.names.slice(0,12).map(v=>str(v,8));if(Array.isArray(o.opts)){const q=o.opts.map(v=>str(v,12)).slice(0,12);if(q.filter(v=>v.trim()).length>=2)S.opts=q}if(Array.isArray(o.hist))S.hist=o.hist.filter(v=>Number.isInteger(v)&&v>=0&&v<37).slice(0,12);S.g=okGame(o.g)})();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const nameOf=i=>(S.names[i]||'').trim()||CJK[i]+'号';
-// 猜的东西：[代号, 显示, 分数, 对不对]
-const BETS=[['red','红',2,n=>colOf(n)==='r'],['black','黑',2,n=>colOf(n)==='k'],['odd','单',2,n=>n%2===1],['even','双',2,n=>n>0&&n%2===0],['low','小 1–18',2,n=>n>0&&n<19],['high','大 19–36',2,n=>n>18],['d1','1–12',3,n=>n>0&&n<13],['d2','13–24',3,n=>n>12&&n<25],['d3','25–36',3,n=>n>24]],BY={};BETS.forEach(b=>BY[b[0]]=b);for(let n=0;n<37;n++)BY['n'+n]=['n'+n,String(n),36,m=>m===n];
+// 猜的东西：[代号, 显示, 分数, 对不对]。分数 = 36 ÷ 盖住几个数字，所以每一种猜法平均下来一样多
+const BETS=[['low','小 1–18',2,n=>n>0&&n<19],['even','双',2,n=>n>0&&n%2===0],['red','红',2,n=>colOf(n)==='r'],['black','黑',2,n=>colOf(n)==='k'],['odd','单',2,n=>n%2===1],['high','大 19–36',2,n=>n>18],['d1','1–12',3,n=>n>0&&n<13],['d2','13–24',3,n=>n>12&&n<25],['d3','25–36',3,n=>n>24]],BY=Object.create(null);BETS.forEach(b=>BY[b[0]]=b);for(let n=0;n<37;n++)BY['n'+n]=['n'+n,String(n),36,m=>m===n];
+for(let j=0;j<3;j++)BY['c'+(j+1)]=['c'+(j+1),(j+1)+' 那一排',3,n=>n>0&&(n-1)%3===j];
+// 桌面：u 是沿着桌子的长边（0 那一格、12 排数字、整排），a 是横的（三条数字、十二个数、红黑单双大小）
+// 格子 [代号,u0,u1,a0,a1]；线和角 [代号,u,a,mu,ma]（mu、ma 是 0 就是线上窄窄一条，.5 就是跨半格）
+const CELLS=[['n0',0,1,0,3]],SPOTS=[];
+{const num=(c,j)=>3*c+j+1,combo=(ns,u,a,mu,ma)=>{ns=ns.slice().sort((x,y)=>x-y);const k='x'+ns.join('_'),L=ns.length,t=L===3&&ns[0]>0||L===6?ns[0]+'–'+ns[L-1]:L===4&&ns[0]===0?'0–3':ns.join('/');BY[k]=[k,t,36/L,n=>ns.includes(n),ns];SPOTS.push([k,u,a,mu,ma])};
+ for(let c=0;c<12;c++)for(let j=0;j<3;j++){CELLS.push(['n'+num(c,j),1+c,2+c,j,j+1]);if(c<11)combo([num(c,j),num(c+1,j)],2+c,j+.5,0,.5);if(j<2)combo([num(c,j),num(c,j+1)],1.5+c,j+1,.5,0);if(c<11&&j<2)combo([num(c,j),num(c,j+1),num(c+1,j),num(c+1,j+1)],2+c,j+1,0,0)}
+ for(let c=0;c<12;c++){combo([num(c,0),num(c,1),num(c,2)],1.5+c,0,.5,0);if(c<11)combo([0,1,2,3,4,5].map(i=>num(c+(i>2),i%3)),2+c,0,0,0)}
+ for(let j=0;j<3;j++){combo([0,j+1],1,j+.5,0,.5);CELLS.push(['c'+(j+1),13,14,j,j+1])}combo([0,1,2],1,1,0,0);combo([0,2,3],1,2,0,0);combo([0,1,2,3],1,0,0,0);
+ for(let d=0;d<3;d++)CELLS.push(['d'+(d+1),1+4*d,5+4*d,-1,0]);BETS.slice(0,6).forEach((b,i)=>CELLS.push([b[0],1+2*i,3+2*i,-2,-1]))}
+const covers=(k,n)=>BY[k][3](n);
+(function load(){let o;try{o=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return}if(!o||typeof o!=='object')return;S.n=int(o.n,1,8,3);S.rounds=[3,5,10].includes(o.rounds)?o.rounds:5;S.picks=[1,3,5].includes(o.picks)?o.picks:3;S.wn=int(o.wn,2,12,4);S.snd=o.snd===0?0:1;S.best=int(o.best,0,99999,0);for(const k of['dbl','out','again','fast'])if(typeof o[k]==='boolean')S[k]=o[k];S.loser=str(o.loser,20);if(Array.isArray(o.names))S.names=o.names.slice(0,12).map(v=>str(v,8));if(Array.isArray(o.opts)){const q=o.opts.map(v=>str(v,12)).slice(0,12);if(q.filter(v=>v.trim()).length>=2)S.opts=q}if(Array.isArray(o.hist))S.hist=o.hist.filter(v=>Number.isInteger(v)&&v>=0&&v<37).slice(0,12);S.g=okGame(o.g)})();
 const gain=(sel,q,x)=>sel.reduce((a,k)=>a+(BY[k][3](q)?BY[k][2]*x:0),0);
 const mult=g=>g.dbl&&g.r===g.rounds-1?2:1;
 // 存档坏了就不接着玩，不会卡住
-function okGame(g){try{if(!g||typeof g!=='object')return null;if(g.m==='guess'){if(!(g.n>=1&&g.n<=8&&g.pts.length===g.n&&g.sel.length===g.n&&g.last.length===g.n&&[3,5,10].includes(g.rounds)&&g.r>=0&&g.r<g.rounds&&g.picks>=1&&g.picks<=3&&g.turn>=0&&g.turn<=g.n&&['pick','res','rank'].includes(g.ph)))return null;if(!g.pts.every(Number.isInteger)||!g.sel.every(s=>Array.isArray(s)&&s.length<=g.picks&&s.every(k=>/^(red|black|odd|even|low|high|d[123]|n([0-9]|[12][0-9]|3[0-6]))$/.test(k))))return null;if(g.ph!=='pick'&&!(Number.isInteger(g.q)&&g.q>=0&&g.q<37))return null;return g}
+function okGame(g){try{if(!g||typeof g!=='object')return null;if(g.m==='guess'){if(!(g.n>=1&&g.n<=8&&g.pts.length===g.n&&g.sel.length===g.n&&g.last.length===g.n&&[3,5,10].includes(g.rounds)&&g.r>=0&&g.r<g.rounds&&g.picks>=1&&g.picks<=5&&g.turn>=0&&g.turn<=g.n&&['pick','res','rank'].includes(g.ph)))return null;if(!g.pts.every(Number.isInteger)||!g.sel.every(s=>Array.isArray(s)&&s.length<=g.picks&&s.every(k=>typeof k==='string'&&!!BY[k])))return null;if(g.ph!=='pick'&&!(Number.isInteger(g.q)&&g.q>=0&&g.q<37))return null;return g}
   if(g.m==='who'){if(!(Array.isArray(g.alive)&&g.alive.length>=1&&g.alive.length<=12&&g.alive.every(i=>Number.isInteger(i)&&i>=0&&i<12)&&['ready','res','end'].includes(g.ph)&&(g.st===0||g.st===1)))return null;if(g.ph==='res'&&!Number.isInteger(g.q))return null;return g}
   if(g.m==='own')return['ready','res'].includes(g.ph)&&(g.ph==='ready'||Number.isInteger(g.q))?g:null}catch(e){}return null}
 const optList=()=>S.opts.map((t,i)=>({t:t.trim(),i})).filter(o=>o.t);
@@ -325,7 +335,7 @@ function whoNext(){const g=S.g;if(g.st===0&&S.again&&optList().length>1){g.st=1;
  g.st=0;g.hit=null;g.q=null;g.ph='ready';save();go()}
 function quit(){S.g=null;save();setM('home')}
 // ===== 界面 =====
-let tab=0,uiKey='';const P=()=>$('panel');
+let uiKey='';const P=()=>$('panel');
 function setM(m){B.dataset.m=m;if(m!=='res'&&m!=='spin'){$('plq').className='plq';V.winT=0;V.rayT=0}render()}
 function go(){const g=S.g;if(!g){setM('home');return}setWheel(gWheel(g));if(!SP)SEATfix();setM(g.ph==='pick'?(g.turn>=g.n?'ready':'pick'):g.ph==='ready'?'ready':g.ph==='res'?'res':'rank')}
 function SEATfix(){if(SEAT&&SEAT.key!==W.key){if(SEAT.key||SEAT.cell>=W.N||SEAT.N&&SEAT.N!==W.N){SEAT=null;V.ball=null}}}
@@ -343,16 +353,25 @@ const VIEW={
  home(p){const t=el('img','ttl2');t.src='./ttl.webp';t.alt='';t.width=654;t.height=345;p.append(t,head('选一种玩法'));for(const[k,t,s]of[['guess','猜轮盘','每人猜一个，转中就得分，分高的赢'],['who','点名','转到谁，就是谁'],['own','自己写','写下你们的选项，让轮盘决定']]){const b=btn(null,'mode',()=>{sfx.tap();setup=k;if(k==='own')setWheel(optWheel());if(k==='who')setWheel(whoWheel(Array.from({length:S.wn},(_,i)=>i)));if(k==='guess')setWheel(wheel37());SEATfix();setM('setup')});b.append(el('b',null,t),el('span',null,s));p.append(b)}},
  setup(p){const back=btn('返回','',()=>{sfx.tap();setM('home')});
   if(setup==='guess'){const nm=el('div','flds');const re=()=>{const f=fields(S.names,S.n,i=>CJK[i]+'号',8);nm.replaceChildren(...f.children)};re();
-   p.append(head('猜轮盘','猜中得分，猜错不扣分。红黑、单双、大小 2 分，十二个数 3 分，猜中一个数字 36 分。'),scr(seg('几个人',[1,2,3,4,5,6,7,8],S.n,v=>{S.n=v;re()}),nm,seg('玩几局',[3,5,10],S.rounds,v=>S.rounds=v,v=>v+' 局'),seg('每局猜几个',[1,2,3],S.picks,v=>S.picks=v,v=>v+' 个'),tog('最后一局分数加倍','',S.dbl,v=>S.dbl=v),tog('转快一点','每次大约 8 秒',S.fast,v=>S.fast=v),lose()),btn('开始','pri',()=>{sfx.pick(3);newGuess()}),acts(back))}
+   p.append(head('猜轮盘','跟赌场的桌面一样：点数字，也可以点两个数字中间的线、四个数字中间的角。猜中得分，猜错不扣分。'),scr(seg('几个人',[1,2,3,4,5,6,7,8],S.n,v=>{S.n=v;re()}),nm,seg('玩几局',[3,5,10],S.rounds,v=>S.rounds=v,v=>v+' 局'),seg('每局几个筹码',[1,3,5],S.picks,v=>S.picks=v,v=>v+' 个'),tog('最后一局分数加倍','',S.dbl,v=>S.dbl=v),tog('转快一点','每次大约 8 秒',S.fast,v=>S.fast=v),lose()),btn('开始','pri',()=>{sfx.pick(3);newGuess()}),acts(back))}
   if(setup==='who'){const nm=el('div','flds');const pv=()=>{setWheel(whoWheel(Array.from({length:S.wn},(_,i)=>i)));SEATfix()};let T=0;const late=()=>{clearTimeout(T);T=setTimeout(pv,350)};const re=()=>{const f=fields(S.names,S.wn,i=>CJK[i]+'号',8,late);nm.replaceChildren(...f.children)};re();const ol=el('div','sub');const ro=()=>{ol.replaceChildren();if(S.again){ol.append(el('p','note','第二次转的选项，空白的不算'),fields(S.opts,12,i=>'选项 '+(i+1),12))}};ro();
    p.append(head('点名','每个人在盘上的格数一样多，机会完全一样。'),scr(seg('几个人',[2,3,4,5,6,7,8,9,10,11,12],S.wn,v=>{S.wn=v;re();pv()}),nm,tog('转到就出局','一直转到剩最后一个人',S.out,v=>S.out=v),tog('再转一次，决定做什么','',S.again,v=>{S.again=v;ro()}),ol,tog('转快一点','每次大约 8 秒',S.fast,v=>S.fast=v)),btn('开始','pri',()=>{if(S.again&&optList().length<2){sfx.no();toast('选项至少要写两个');return}clearTimeout(T);sfx.pick(3);newWho()}),acts(back))}
   if(setup==='own'){let T=0;const late=()=>{clearTimeout(T);T=setTimeout(()=>{if(optList().length>1){setWheel(optWheel());SEATfix()}},350)};
    p.append(head('自己写','写 2 到 12 个选项，每个机会一样。盘上只放得下前四个字。'),scr(fields(S.opts,12,i=>'选项 '+(i+1),12,late),tog('转快一点','每次大约 8 秒',S.fast,v=>S.fast=v)),btn('开始','pri',()=>{if(optList().length<2){sfx.no();toast('选项至少要写两个');return}clearTimeout(T);sfx.pick(3);newOwn()}),acts(back))}},
- pick(p){const g=S.g,i=g.turn,sel=g.sel[i],h=el('div','turnh');h.append(dot(i),el('b',null,nameOf(i)),el('span',null,g.picks>1?'猜 '+g.picks+' 个，已选 '+sel.length:'猜一个'));p.append(h);
-  const t=el('div','tabs');t.setAttribute('role','group');['猜大概','猜数字 36 分'].forEach((x,k)=>{const b=btn(x,'',()=>{tab=k;sfx.tap();render()});b.setAttribute('aria-pressed',tab===k);t.append(b)});p.append(t);
-  const mk=(k,cls)=>{const b=btn(null,'bet '+cls,()=>{const at=sel.indexOf(k);if(at>=0)sel.splice(at,1);else{if(sel.length>=g.picks)sel.shift();sel.push(k)}sfx.pick(sel.length);save();render()});b.append(el('b',null,BY[k][1]));if(BY[k][2]<36)b.append(el('small',null,BY[k][2]*mult(g)+' 分'));b.setAttribute('aria-pressed',sel.includes(k));const o=el('span','mk');g.sel.forEach((s,j)=>{if(j<i&&s.includes(k))o.append(dot(j))});if(o.children.length)b.append(o);return b};
-  const q=el('div',tab?'nums':'outs');if(tab)for(let n=0;n<37;n++)q.append(mk('n'+n,colOf(n)));else BETS.forEach(b=>q.append(mk(b[0],b[0]==='red'?'r':b[0]==='black'?'k':b[2]===3?'d':'o')));p.append(q);
-  const ok=btn(i<g.n-1?'选好了，传给'+nameOf(i+1):'选好了','pri',()=>{if(sel.length<g.picks){sfx.no();toast('还要再选 '+(g.picks-sel.length)+' 个');return}sfx.tap();g.turn++;tab=0;save();go()});if(sel.length<g.picks)ok.classList.add('off');p.append(ok)},
+ pick(p){const g=S.g,i=g.turn,sel=g.sel[i],x=mult(g),h=el('div','turnh');h.append(dot(i),el('b',null,nameOf(i)),el('span',null,'筹码 '+sel.length+' / '+g.picks));p.append(h);
+  const t=el('div','tbl');p.append(t);const ok=btn(i<g.n-1?'选好了，传给'+nameOf(i+1):'选好了','pri',()=>{if(sel.length<g.picks){sfx.no();toast('还要再放 '+(g.picks-sel.length)+' 个筹码');return}sfx.tap();g.turn++;save();go()});if(sel.length<g.picks)ok.classList.add('off');
+  const inf=el('p','tinf');if(sel.length)sel.forEach(k=>{const c=el('span',null,BY[k][1]);c.append(el('small',null,BY[k][2]*x+' 分'));inf.append(c)});else inf.textContent='点数字，或点两个数字中间的线、四个数字的角';p.append(inf,ok);
+  // 量位置：够宽就横着摆（iPad、横着拿的手机），不然直着摆
+  const w=innerWidth,hh=innerHeight,Wd=t.clientWidth,hz=Wd>=540,wide=w>=640&&hh<w;let uw,aw;
+  if(hz){uw=Wd/14;aw=Math.max(34,Math.min(60,uw*1.1,(hh-(wide?154:420))/5))}else{aw=Wd/5;uw=wide?Math.max(20,Math.min(44,(hh-250)/14)):Math.max(20,Math.min(42,Math.max((hh-416)/14,Math.min(30,(hh-(hh<700?238:266))/14))))}
+  t.className='tbl '+(hz?'hz':'vt');t.style.height=(hz?aw*5:uw*14)+'px';t.style.fontSize=Math.max(11,Math.min(17,(hz?Math.min(uw,aw):uw)*.48))+'px';
+  const put=(e,u0,u1,a0,a1)=>{const s=e.style;if(hz){s.left=u0*uw+'px';s.width=(u1-u0)*uw+'px';s.top=(3-a1)*aw+'px';s.height=(a1-a0)*aw+'px'}else{s.left=(a0+2)*aw+'px';s.width=(a1-a0)*aw+'px';s.top=u0*uw+'px';s.height=(u1-u0)*uw+'px'}};
+  const tap=k=>()=>{const at=sel.indexOf(k);if(at>=0)sel.splice(at,1);else{if(sel.length>=g.picks)sel.shift();sel.push(k)}sfx.pick(sel.length);save();render()};
+  const marks=(b,k)=>{const on=sel.includes(k);b.dataset.k=k;b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',BY[k][1]+'，'+BY[k][2]*x+' 分');if(on){const c=el('i','chip');c.style.background=C12[i];b.append(c)}const o=el('span','mk');g.sel.forEach((s,j)=>{if(j<i&&s.includes(k))o.append(dot(j))});if(o.children.length)b.append(o)};
+  const cov=new Set();for(const k of sel)if(k[0]==='x')for(let n=0;n<37;n++)if(covers(k,n))cov.add(n);
+  for(const[k,u0,u1,a0,a1]of CELLS){const isN=k[0]==='n',n=isN?+k.slice(1):-1,b=btn(null,'tc '+(isN?colOf(n)+(cov.has(n)?' cv':''):k==='red'?'r':k==='black'?'k':'o'),tap(k));const L=BY[k][1].split(' ');b.append(el('b',null,k[0]==='c'?'整排':L[0]));if(L[1]&&k[0]!=='c')b.append(el('small',null,L[1]));put(b,u0,u1,a0,a1);marks(b,k);t.append(b)}
+  const hu=Math.min(15,uw*.27)/uw,ha=Math.min(15,aw*.27)/aw;
+  for(const[k,u,a,mu,ma]of SPOTS){const b=btn(null,'ts',tap(k)),du=mu?mu-hu:hu,da=ma?ma-ha:ha;put(b,u-du,u+du,a-da,a+da);marks(b,k);t.append(b)}},
  ready(p){const g=S.g;if(g.m==='guess'){const l=el('div','list');g.sel.forEach((s,i)=>{const r=el('p','row');r.append(dot(i),el('b',null,nameOf(i)),el('span',null,s.map(k=>BY[k][1]).join('、')));l.append(r)});p.append(head('都选好了'),l)}
   else if(g.m==='who')p.append(g.st?head(nameOf(g.hit)+'要做什么？'):head(S.out&&g.alive.length<g.all?'还剩 '+g.alive.length+' 个人':'会是谁？'));else p.append(head('让轮盘决定'));
   p.append(btn('转！','pri big',spin));const a=[];if(g.m==='guess')a.push(btn('改一下','',()=>{sfx.tap();g.turn=g.n-1;save();go()}));a.push(btn('结束','',()=>{sfx.tap();quit()}));p.append(acts(...a))},
@@ -393,7 +412,7 @@ $('bSnd').onclick=()=>{setSnd(!S.snd);sfx.tap()};
 $('bRule').onclick=()=>{audioOn();sfx.tap();$('sheet').hidden=false;$('shX').focus()};const shut=()=>{$('sheet').hidden=true;$('bRule').focus()};$('shX').onclick=shut;
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sheet').hidden){shut();return}if((e.key===' '||e.key==='Enter')&&$('sheet').hidden&&!(e.target.closest&&e.target.closest('button,a,input'))){e.preventDefault();if(canFlick())spin()}});
 let dn=null;cv.addEventListener('pointerdown',e=>{audioOn();dn=[e.clientX,e.clientY,e.pointerId]});cv.addEventListener('pointermove',e=>{if(dn&&dn[2]===e.pointerId&&canFlick()&&Math.hypot(e.clientX-dn[0],e.clientY-dn[1])>70){dn=null;spin()}});for(const k of['pointerup','pointercancel'])cv.addEventListener(k,()=>dn=null);   // 用手指一拨，也会转
-addEventListener('resize',()=>{measure()});cv.addEventListener('webglcontextlost',e=>e.preventDefault());cv.addEventListener('webglcontextrestored',()=>location.reload());
+addEventListener('resize',()=>{if(B.dataset.m==='pick')render();else measure()});cv.addEventListener('webglcontextlost',e=>e.preventDefault());cv.addEventListener('webglcontextrestored',()=>location.reload());
 document.addEventListener('visibilitychange',()=>{if(A.c){if(document.hidden)A.c.suspend().catch(()=>{});else if(A.on)A.c.resume().catch(()=>{})}last=performance.now()});
 function boot(){A.on=!!S.snd;$('bSnd').setAttribute('aria-pressed',!!S.snd);let ok=false;try{ok=glStart()}catch(e){console.error(e.message)}if(!ok){B.dataset.m='nogl';return}
  setWheel(gWheel(S.g));const g=S.g;if(g&&g.ph==='res'){const c=W.cells.findIndex(c=>c.v===g.q);if(c>=0){seat(c,{r:.474,y:GEO.floor+GEO.RB,off:0});SEAT.key=W.key;V.winA=c*TAU/W.N;V.winT=1}}go();requestAnimationFrame(t=>{last=t;step(.016);draw();B.classList.add('go');requestAnimationFrame(frame)})}

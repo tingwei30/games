@@ -16,7 +16,7 @@
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="860">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="./lun.css?v=e9690322">
+<link rel="stylesheet" href="./lun.css?v=37385ec3">
 </head>
 <body data-m="boot">
 <canvas id="gl" role="img" aria-label="3D 轮盘"></canvas>
@@ -30,9 +30,10 @@
 <section id="sheet" class="sheet" hidden aria-label="规则"><div class="shh"><h2>规则</h2><button id="shX" type="button">关闭</button></div><div class="shb">
   <p class="lead">免费玩，不收钱。分数只是游戏里的记录：不能充值，不能提现，也不能换钱或任何奖品。请不要拿来赌钱。</p>
   <h3>猜轮盘</h3>
-  <p>一台手机轮流传，1 到 8 个人。每一局每人先猜，再一起转。猜中加分，猜错不扣分，局数打完，分数最高的赢。</p>
-  <table><thead><tr><th>猜什么</th><th>得分</th><th>猜中的机会</th></tr></thead><tbody><tr><th>红黑、单双、大小</th><td>2</td><td>18/37，约 48.6%</td></tr><tr><th>十二个数</th><td>3</td><td>12/37，约 32.4%</td></tr><tr><th>一个数字</th><td>36</td><td>1/37，约 2.7%</td></tr></tbody></table>
-  <p>三种猜法平均下来得分一样多：想稳一点，还是想拼一把，看你自己。转到 0 的时候，只有猜 0 的人得分。</p>
+  <p>一台手机轮流传，1 到 8 个人。每一局每人免费拿到几个筹码，放在桌面上想猜的地方，再一起转。猜中加分，猜错不扣分，局数打完，分数最高的赢。</p>
+  <p>桌面跟赌场的一样：点一个数字，就是猜那一个数；点两个数字中间的线，一次猜两个；点四个数字中间的角，一次猜四个。盖住的数字越少，猜中的分数越高。</p>
+  <table><thead><tr><th>筹码放哪里</th><th>得分</th><th>猜中的机会</th></tr></thead><tbody><tr><th>一个数字</th><td>36</td><td>1/37，约 2.7%</td></tr><tr><th>两个数字中间的线</th><td>18</td><td>2/37，约 5.4%</td></tr><tr><th>一排三个数（那一排靠外的线）</th><td>12</td><td>3/37，约 8.1%</td></tr><tr><th>四个数字中间的角</th><td>9</td><td>4/37，约 10.8%</td></tr><tr><th>两排六个数（外线上两排中间）</th><td>6</td><td>6/37，约 16.2%</td></tr><tr><th>十二个数、整排</th><td>3</td><td>12/37，约 32.4%</td></tr><tr><th>红黑、单双、大小</th><td>2</td><td>18/37，约 48.6%</td></tr></tbody></table>
+  <p>每一种放法平均下来得分一样多：想稳一点，还是想拼一把，看你自己。转到 0 的时候，只有筹码盖到 0 的人得分。筹码每一局重新发，用不完不会留到下一局，也不能换任何东西。</p>
   <h3>点名</h3><p>2 到 12 个人，每个人在盘上的格数一样多。可以设成转到就出局，也可以再转一次，决定要做什么。</p>
   <h3>自己写</h3><p>写 2 到 12 个选项，每个选项的格数一样多。</p>
   <h3>公平吗</h3><p>按下「转」的那一刻，结果就由浏览器的安全随机数抽好了，每一格机会一样，没有人可以调。小球怎么滚、怎么弹，是照着这个结果算出来的真实碰撞。拨得快或慢，不会改变结果；转到一半重开网页，也还是同一个结果。</p>
@@ -41,6 +42,6 @@
 <div id="load"><b>轮盘</b></div>
 <div class="msg nogl"><b>轮盘</b><p>这个浏览器开不了 3D 画面。请换成新版的 Chrome、Safari 或 Edge 再打开。</p><a href="../">去玩撕卡</a></div>
 <noscript><div class="msg on"><b>轮盘</b><p>这个小游戏需要打开 JavaScript 才能玩。</p></div></noscript>
-<script src="./lun.js?v=9241fc67" defer></script>
+<script src="./lun.js?v=331f8622" defer></script>
 </body>
 </html>
